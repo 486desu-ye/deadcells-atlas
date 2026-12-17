@@ -4,11 +4,11 @@
 
 适用游戏版本：**v3.5 +《重返恶魔城》** · 非官方、非商业玩家工具
 
-[**下载桌面版 v1.0.0（Windows x64，74.5 MB）**](https://github.com/486desu-ye/deadcells-atlas/releases/download/v1.0.0/DeadCellsAtlasDesktop-win-x64.zip) · [更新说明](https://github.com/486desu-ye/deadcells-atlas/releases/tag/v1.0.0) · [下载离线网页源码](https://github.com/486desu-ye/deadcells-atlas/archive/refs/heads/main.zip)
+[**在线网页版（点开即用）**](https://486desu-ye.github.io/deadcells-atlas/) · [**下载桌面版 v1.0.0（Windows x64，74.5 MB）**](https://github.com/486desu-ye/deadcells-atlas/releases/download/v1.0.0/DeadCellsAtlasDesktop-win-x64.zip) · [更新说明](https://github.com/486desu-ye/deadcells-atlas/releases/tag/v1.0.0) · [下载离线网页源码](https://github.com/486desu-ye/deadcells-atlas/archive/refs/heads/main.zip)
 
 ![死亡细胞 · 地图志网页版首页](docs/screenshots/atlas-home.png)
 
-> 网页版是纯静态页面，下载源码并完整解压后，双击 `index.html` 即可离线使用。Windows 桌面版还提供「只读存档实时面板」。
+> 网页版已上线，也可以下载源码离线使用：完整解压后双击 `index.html` 即可。Windows 桌面版还提供「只读存档实时面板」。
 
 ## 游玩时，它替你省掉切屏查资料
 
