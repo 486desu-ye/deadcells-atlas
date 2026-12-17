@@ -1,0 +1,567 @@
+{
+ "AncientTemple": {
+  "zh": "沉睡的庇护所",
+  "site": "sanctuary",
+  "kind": "main"
+ },
+ "Astrolab": {
+  "zh": "观星实验所",
+  "site": "astrolab",
+  "kind": "main"
+ },
+ "Bank": {
+  "zh": "银行",
+  "site": null,
+  "kind": "main"
+ },
+ "BeholderPit": {
+  "zh": "作呕地窖",
+  "site": "crypt",
+  "kind": "main"
+ },
+ "BoatDock": {
+  "zh": "码头",
+  "site": null,
+  "kind": "main"
+ },
+ "BossRushHUB": {
+  "zh": "连续头目战",
+  "site": null,
+  "kind": "special"
+ },
+ "Bridge": {
+  "zh": "黑色大桥",
+  "site": "black-bridge",
+  "kind": "main"
+ },
+ "Castle": {
+  "zh": "山巅城堡",
+  "site": "high-peak",
+  "kind": "main"
+ },
+ "Cavern": {
+  "zh": "山洞",
+  "site": "cavern",
+  "kind": "main"
+ },
+ "Cemetery": {
+  "zh": "墓地",
+  "site": "graveyard",
+  "kind": "main"
+ },
+ "Challenge": {
+  "zh": "挑战",
+  "site": null,
+  "kind": "special"
+ },
+ "Cliff": {
+  "zh": "不死海滩",
+  "site": "undying-shores",
+  "kind": "main"
+ },
+ "ClockTower": {
+  "zh": "钟楼",
+  "site": "clock-tower",
+  "kind": "main"
+ },
+ "Crypt": {
+  "zh": "被遗忘的陵墓",
+  "site": "sepulcher",
+  "kind": "main"
+ },
+ "Custom": {
+  "zh": "自定",
+  "site": null,
+  "kind": "special"
+ },
+ "CustomOutside": {
+  "zh": "自定",
+  "site": null,
+  "kind": "special"
+ },
+ "DeathArena": {
+  "zh": "被污染的大墓地",
+  "site": "necropolis",
+  "kind": "main"
+ },
+ "DebugDamien": {
+  "zh": "Debug Damien",
+  "site": null,
+  "kind": "special"
+ },
+ "DebugGwen": {
+  "zh": "Photo Room",
+  "site": null,
+  "kind": "special"
+ },
+ "DebugMat": {
+  "zh": "Looping debug",
+  "site": null,
+  "kind": "special"
+ },
+ "DebugRTC": {
+  "zh": "For the RTC",
+  "site": null,
+  "kind": "special"
+ },
+ "DebugSeb": {
+  "zh": "Seb debug",
+  "site": null,
+  "kind": "special"
+ },
+ "DebugSkool": {
+  "zh": "Skool debug",
+  "site": null,
+  "kind": "special"
+ },
+ "DebugThomas": {
+  "zh": "Thomas debug",
+  "site": null,
+  "kind": "special"
+ },
+ "DebugTipyx": {
+  "zh": "Tipyx debug",
+  "site": null,
+  "kind": "special"
+ },
+ "Distillery": {
+  "zh": "废弃酿酒厂",
+  "site": "distillery",
+  "kind": "main"
+ },
+ "DookuArena": {
+  "zh": "城主的据点",
+  "site": "masters-keep",
+  "kind": "main"
+ },
+ "DookuCastle": {
+  "zh": "恶魔城",
+  "site": "dracula-castle",
+  "kind": "main"
+ },
+ "DookuCastleHard": {
+  "zh": "恶魔城",
+  "site": "dracula-castle-late",
+  "kind": "main"
+ },
+ "GardenerStage": {
+  "zh": "阴森墓园",
+  "site": "mausoleum",
+  "kind": "main"
+ },
+ "Giant": {
+  "zh": "守护者的居所",
+  "site": "guardians-haven",
+  "kind": "main"
+ },
+ "Greenhouse": {
+  "zh": "荒废植物园",
+  "site": "arboretum",
+  "kind": "main"
+ },
+ "IllegalLevel": {
+  "zh": "建筑师的休息处",
+  "site": null,
+  "kind": "main"
+ },
+ "LabArt": {
+  "zh": "实验室画",
+  "site": null,
+  "kind": "special"
+ },
+ "Lighthouse": {
+  "zh": "灯塔",
+  "site": "lighthouse",
+  "kind": "main"
+ },
+ "ModedLevel": {
+  "zh": "已修改关卡",
+  "site": null,
+  "kind": "special"
+ },
+ "Observatory": {
+  "zh": "观星台",
+  "site": "observatory",
+  "kind": "main"
+ },
+ "Ossuary": {
+  "zh": "藏骨堂",
+  "site": "ossuary",
+  "kind": "main"
+ },
+ "PrisonCorrupt": {
+  "zh": "腐化牢房",
+  "site": "corrupted-prison",
+  "kind": "main"
+ },
+ "PrisonCourtyard": {
+  "zh": "有罪者的大道",
+  "site": "promenade",
+  "kind": "main"
+ },
+ "PrisonDepths": {
+  "zh": "监狱深处",
+  "site": "prison-depths",
+  "kind": "main"
+ },
+ "PrisonHub": {
+  "zh": "被囚者的牢房",
+  "site": "prisoners-quarters",
+  "kind": "special"
+ },
+ "PrisonRoof": {
+  "zh": "壁垒",
+  "site": "ramparts",
+  "kind": "main"
+ },
+ "PrisonRoofCorrupt": {
+  "zh": "腐化楼顶",
+  "site": null,
+  "kind": "special"
+ },
+ "PrisonStart": {
+  "zh": "被囚者的牢房",
+  "site": "prisoners-quarters",
+  "kind": "main"
+ },
+ "PurpleGarden": {
+  "zh": "城堡边陲",
+  "site": "outskirts",
+  "kind": "main"
+ },
+ "QueenArena": {
+  "zh": "塔顶",
+  "site": "crown",
+  "kind": "main"
+ },
+ "RichterCastle": {
+  "zh": "里希达模式",
+  "site": null,
+  "kind": "special"
+ },
+ "S_AncientTemple": {
+  "zh": "沉睡的庇护所",
+  "site": null,
+  "kind": "special"
+ },
+ "S_AncientTempleAlt": {
+  "zh": "沉睡的庇护所",
+  "site": null,
+  "kind": "special"
+ },
+ "S_Castle": {
+  "zh": "山巅城堡",
+  "site": null,
+  "kind": "special"
+ },
+ "S_Ossuary": {
+  "zh": "藏骨堂",
+  "site": null,
+  "kind": "special"
+ },
+ "S_PrisonDepths": {
+  "zh": "监狱深处",
+  "site": null,
+  "kind": "special"
+ },
+ "S_PrisonStart": {
+  "zh": "被囚者的牢房",
+  "site": null,
+  "kind": "special"
+ },
+ "S_SewerDepths": {
+  "zh": "旧下水道",
+  "site": null,
+  "kind": "special"
+ },
+ "S_SewerShort": {
+  "zh": "猛毒下水道",
+  "site": null,
+  "kind": "special"
+ },
+ "SewerDepths": {
+  "zh": "旧下水道",
+  "site": "ancient-sewers",
+  "kind": "main"
+ },
+ "SewerShort": {
+  "zh": "猛毒下水道",
+  "site": "toxic-sewers",
+  "kind": "main"
+ },
+ "Shipwreck": {
+  "zh": "感染船骸",
+  "site": "shipwreck",
+  "kind": "main"
+ },
+ "StiltVillage": {
+  "zh": "雾萦港湾",
+  "site": "stilt-village",
+  "kind": "main"
+ },
+ "Swamp": {
+  "zh": "被弃者沼泽",
+  "site": "morass",
+  "kind": "main"
+ },
+ "SwampHeart": {
+  "zh": "巢穴",
+  "site": "nest",
+  "kind": "main"
+ },
+ "T_AfterBridge": {
+  "zh": "前往雾萦港湾和沉睡的庇护所",
+  "site": null,
+  "kind": "transition"
+ },
+ "T_AfterDeathArena": {
+  "zh": "前往雾萦港湾、沉睡的庇护所、墓地",
+  "site": null,
+  "kind": "transition"
+ },
+ "T_AfterSwamp": {
+  "zh": "前往雾萦港湾和墓地",
+  "site": null,
+  "kind": "transition"
+ },
+ "T_AfterTumulus": {
+  "zh": "前往钟楼",
+  "site": null,
+  "kind": "transition"
+ },
+ "T_AncientTemple": {
+  "zh": "沉睡的庇护所",
+  "site": "sanctuary",
+  "kind": "transition"
+ },
+ "T_Astrolab": {
+  "zh": "观星实验所",
+  "site": "astrolab",
+  "kind": "transition"
+ },
+ "T_Bank": {
+  "zh": "离开银行",
+  "site": null,
+  "kind": "transition"
+ },
+ "T_BeholderPit": {
+  "zh": "作呕地窖",
+  "site": "crypt",
+  "kind": "transition"
+ },
+ "T_BoatDock": {
+  "zh": "前往码头",
+  "site": null,
+  "kind": "special"
+ },
+ "T_Bridge": {
+  "zh": "黑色大桥",
+  "site": "black-bridge",
+  "kind": "transition"
+ },
+ "T_Castle": {
+  "zh": "前往山巅城堡和废弃酿酒厂",
+  "site": null,
+  "kind": "transition"
+ },
+ "T_Cavern": {
+  "zh": "山洞",
+  "site": "cavern",
+  "kind": "transition"
+ },
+ "T_Cemetery": {
+  "zh": "墓地",
+  "site": "graveyard",
+  "kind": "transition"
+ },
+ "T_Cliff": {
+  "zh": "不死海滩",
+  "site": "undying-shores",
+  "kind": "transition"
+ },
+ "T_ClockTower": {
+  "zh": "钟楼",
+  "site": "clock-tower",
+  "kind": "transition"
+ },
+ "T_Courtyard": {
+  "zh": "有罪者的大道",
+  "site": "promenade",
+  "kind": "transition"
+ },
+ "T_Crypt": {
+  "zh": "被遗忘的陵墓",
+  "site": "sepulcher",
+  "kind": "transition"
+ },
+ "T_DeathArena": {
+  "zh": "被污染的大墓地",
+  "site": "necropolis",
+  "kind": "transition"
+ },
+ "T_Distillery": {
+  "zh": "废弃酿酒厂",
+  "site": "distillery",
+  "kind": "transition"
+ },
+ "T_DookuArena": {
+  "zh": "城主的据点",
+  "site": "masters-keep",
+  "kind": "transition"
+ },
+ "T_DookuCastle": {
+  "zh": "恶魔城",
+  "site": "dracula-castle",
+  "kind": "transition"
+ },
+ "T_DookuCastleHard": {
+  "zh": "恶魔城",
+  "site": "dracula-castle-late",
+  "kind": "transition"
+ },
+ "T_GardenerStage": {
+  "zh": "阴森墓园",
+  "site": "mausoleum",
+  "kind": "transition"
+ },
+ "T_Giant": {
+  "zh": "守护者的居所",
+  "site": "guardians-haven",
+  "kind": "transition"
+ },
+ "T_Greenhouse": {
+  "zh": "荒废植物园",
+  "site": "arboretum",
+  "kind": "transition"
+ },
+ "T_Lighthouse": {
+  "zh": "灯塔",
+  "site": "lighthouse",
+  "kind": "transition"
+ },
+ "T_Observatory": {
+  "zh": "观星台",
+  "site": "observatory",
+  "kind": "transition"
+ },
+ "T_Ossuary": {
+  "zh": "藏骨堂",
+  "site": "ossuary",
+  "kind": "transition"
+ },
+ "T_OssuaryAfterPrison": {
+  "zh": "藏骨堂",
+  "site": "ossuary",
+  "kind": "transition"
+ },
+ "T_PrisonCorrupt": {
+  "zh": "腐化牢房",
+  "site": "corrupted-prison",
+  "kind": "transition"
+ },
+ "T_PrisonDepths": {
+  "zh": "监狱深处",
+  "site": "prison-depths",
+  "kind": "transition"
+ },
+ "T_PurpleGarden": {
+  "zh": "城堡边陲",
+  "site": "outskirts",
+  "kind": "transition"
+ },
+ "T_Queen": {
+  "zh": "塔顶",
+  "site": "crown",
+  "kind": "transition"
+ },
+ "T_Roof": {
+  "zh": "壁垒",
+  "site": "ramparts",
+  "kind": "transition"
+ },
+ "T_RoofAfterPrison": {
+  "zh": "壁垒",
+  "site": "ramparts",
+  "kind": "transition"
+ },
+ "T_SewerDepths": {
+  "zh": "旧下水道",
+  "site": "ancient-sewers",
+  "kind": "transition"
+ },
+ "T_SewerDepthsAfterPrison": {
+  "zh": "旧下水道",
+  "site": "ancient-sewers",
+  "kind": "transition"
+ },
+ "T_SewerShort": {
+  "zh": "猛毒下水道",
+  "site": "toxic-sewers",
+  "kind": "transition"
+ },
+ "T_Swamp": {
+  "zh": "被弃者沼泽",
+  "site": "morass",
+  "kind": "transition"
+ },
+ "T_SwampAfterPrison": {
+  "zh": "被弃者沼泽",
+  "site": "morass",
+  "kind": "transition"
+ },
+ "T_SwampHeart": {
+  "zh": "巢穴",
+  "site": "nest",
+  "kind": "transition"
+ },
+ "T_Throne": {
+  "zh": "王座之间",
+  "site": "throne",
+  "kind": "transition"
+ },
+ "T_ThroneAfterDistillery": {
+  "zh": "王座之间",
+  "site": "throne",
+  "kind": "transition"
+ },
+ "T_ThroneAfterGiant": {
+  "zh": "王座之间",
+  "site": "throne",
+  "kind": "transition"
+ },
+ "T_TopClockTower": {
+  "zh": "时钟室",
+  "site": "clock-room",
+  "kind": "transition"
+ },
+ "T_Tumulus": {
+  "zh": "崩坏神庙",
+  "site": "shrine",
+  "kind": "transition"
+ },
+ "Throne": {
+  "zh": "王座之间",
+  "site": "throne",
+  "kind": "main"
+ },
+ "TopClockTower": {
+  "zh": "时钟室",
+  "site": "clock-room",
+  "kind": "main"
+ },
+ "TrainingDojo": {
+  "zh": "道场",
+  "site": null,
+  "kind": "special"
+ },
+ "Tumulus": {
+  "zh": "崩坏神庙",
+  "site": "shrine",
+  "kind": "main"
+ },
+ "VerticalPit": {
+  "zh": "深井",
+  "site": null,
+  "kind": "special"
+ }
+}

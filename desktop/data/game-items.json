@@ -1,0 +1,1358 @@
+{
+ "HorizontalTurret": {
+  "zh": "双向弩弓塔",
+  "en": "Double Crossb-o-matic",
+  "fr": "Auto-balète double",
+  "group": "DeployedTrap"
+ },
+ "StandardTurret": {
+  "zh": "圆斩箭塔",
+  "en": "Sinew Slicer",
+  "fr": "Tranche-ligaments",
+  "group": "DeployedTrap"
+ },
+ "HeavyTurret": {
+  "zh": "重型箭塔",
+  "en": "Heavy Turret",
+  "fr": "Tourelle lourde",
+  "group": "DeployedTrap"
+ },
+ "CeilTurret": {
+  "zh": "藤壶",
+  "en": "Barnacle",
+  "fr": "Bernacle",
+  "group": "DeployedTrap"
+ },
+ "FireTurret": {
+  "zh": "喷火塔",
+  "en": "Flamethrower Turret",
+  "fr": "Tourelle lance-flammes",
+  "group": "DeployedTrap"
+ },
+ "GroundSaw": {
+  "zh": "碎肉者",
+  "en": "Cleaver",
+  "fr": "Hachoir",
+  "group": "DeployedTrap"
+ },
+ "RootTrap": {
+  "zh": "捕兽夹",
+  "en": "Wolf Trap",
+  "fr": "Piège à loups",
+  "group": "DeployedTrap"
+ },
+ "Crusher": {
+  "zh": "碾碎机",
+  "en": "Crusher",
+  "fr": "Ecraseur",
+  "group": "DeployedTrap"
+ },
+ "Decoy": {
+  "zh": "爆炸诱饵",
+  "en": "Explosive Decoy",
+  "fr": "Leurre explosif",
+  "group": "DeployedTrap"
+ },
+ "PortableDoor": {
+  "zh": "紧急用门",
+  "en": "Emergency Door",
+  "fr": "Porte Hâtive",
+  "group": "DeployedTrap"
+ },
+ "TeslaCoil": {
+  "zh": "特斯拉电圈",
+  "en": "Tesla Coil",
+  "fr": "Bobine Tesla",
+  "group": "DeployedTrap"
+ },
+ "Cannon": {
+  "zh": "破烂大炮",
+  "en": "Scavenged Bombard",
+  "fr": "Scavenged Bombard",
+  "group": "DeployedTrap"
+ },
+ "DarknessLantern": {
+  "zh": "夜之光",
+  "en": "Night Light",
+  "fr": "Veilleuse",
+  "group": "DeployedTrap"
+ },
+ "ExplosiveGrenade": {
+  "zh": "强力手雷",
+  "en": "Powerful Grenade",
+  "fr": "Grenade puissante",
+  "group": "Grenade"
+ },
+ "FastGrenade": {
+  "zh": "步兵手雷",
+  "en": "Infantry Grenade",
+  "fr": "Grenade d'infanterie",
+  "group": "Grenade"
+ },
+ "ClusterBomb": {
+  "zh": "集束手雷",
+  "en": "Cluster Grenade",
+  "fr": "Grappe explosive",
+  "group": "Grenade"
+ },
+ "MagnetGrenade": {
+  "zh": "磁力手雷",
+  "en": "Magnetic Grenade",
+  "fr": "Grenade magnétique",
+  "group": "Grenade"
+ },
+ "StunningGrenade": {
+  "zh": "闪光弹",
+  "en": "Stun Grenade",
+  "fr": "Grenade étourdissante",
+  "group": "Grenade"
+ },
+ "IceBomb": {
+  "zh": "冰冻手雷",
+  "en": "Ice Grenade",
+  "fr": "Bombe givrante",
+  "group": "Grenade"
+ },
+ "FireBomb": {
+  "zh": "火焰手雷",
+  "en": "Fire Grenade",
+  "fr": "Bombe incendiaire",
+  "group": "Grenade"
+ },
+ "RootBomb": {
+  "zh": "藤蔓手雷",
+  "en": "Root Grenade",
+  "fr": "Bombe de lière",
+  "group": "Grenade"
+ },
+ "OilBomb": {
+  "zh": "油腻手雷",
+  "en": "Oil Grenade",
+  "fr": "Bombe à huile",
+  "group": "Grenade"
+ },
+ "SideBomb": {
+  "zh": "噬咬虫群",
+  "en": "Swarm",
+  "fr": "Nuée",
+  "group": "Grenade"
+ },
+ "Pokebomb": {
+  "zh": "猎人手雷",
+  "en": "Hunter's Grenade",
+  "fr": "Grenade de complétion",
+  "group": "Grenade"
+ },
+ "HolyWater": {
+  "zh": "圣水",
+  "en": "Holy Water",
+  "fr": "DLCP_HOLY_WATER_NAME",
+  "group": "Grenade"
+ },
+ "StartSword": {
+  "zh": "生锈的刀",
+  "en": "Rusty Sword",
+  "fr": "Epée rouillée",
+  "group": "Melee"
+ },
+ "AdminWeapon": {
+  "zh": "开发者武器",
+  "en": "ADMIN WEAPON",
+  "fr": "ADMIN WEAPON",
+  "group": "Melee"
+ },
+ "QuickSword": {
+  "zh": "均衡之刃",
+  "en": "Balanced Blade",
+  "fr": "Epée équilibrée",
+  "group": "Melee"
+ },
+ "RevengeSword": {
+  "zh": "怨恨之刃",
+  "en": "Spite Sword",
+  "fr": "Désespoir",
+  "group": "Melee"
+ },
+ "BackStabber": {
+  "zh": "刺客匕首",
+  "en": "Assassin's Dagger",
+  "fr": "Dague d'assassin",
+  "group": "Melee"
+ },
+ "Bleeder": {
+  "zh": "血之刃",
+  "en": "Blood Sword",
+  "fr": "Bain de sang",
+  "group": "Melee"
+ },
+ "DualDaggers": {
+  "zh": "双匕首",
+  "en": "Twin Daggers",
+  "fr": "Dagues jumelles",
+  "group": "Melee"
+ },
+ "BroadSword": {
+  "zh": "大剑",
+  "en": "Broadsword",
+  "fr": "Epée large",
+  "group": "Melee"
+ },
+ "Shovel": {
+  "zh": "铲子",
+  "en": "Shovel",
+  "fr": "Pelle",
+  "group": "Melee"
+ },
+ "EvilSword": {
+  "zh": "诅咒之刃",
+  "en": "Cursed Sword",
+  "fr": "Epée maudite",
+  "group": "Melee"
+ },
+ "BleedCrit": {
+  "zh": "施虐者匕首",
+  "en": "Sadist's Stiletto",
+  "fr": "Dague de cultiste sadique",
+  "group": "Melee"
+ },
+ "SpeedBlade": {
+  "zh": "迅捷之剑",
+  "en": "Swift Sword",
+  "fr": "Epée de promptitude",
+  "group": "Melee"
+ },
+ "GiantKiller": {
+  "zh": "巨人杀手",
+  "en": "Giantkiller",
+  "fr": "Tueuse de géants",
+  "group": "Melee"
+ },
+ "BulletBlade": {
+  "zh": "碎裂手斧",
+  "en": "Shrapnel Axes",
+  "fr": "Lame à fragmentation",
+  "group": "Melee"
+ },
+ "SismicBlade": {
+  "zh": "震地之刃",
+  "en": "Seismic Strike",
+  "fr": "Frappe sismique",
+  "group": "Melee"
+ },
+ "Spear": {
+  "zh": "战矛",
+  "en": "War Spear",
+  "fr": "Lance de guerre",
+  "group": "Melee"
+ },
+ "ImpaleSpear": {
+  "zh": "钉入矛",
+  "en": "Impaler",
+  "fr": "Empaleuse",
+  "group": "Melee"
+ },
+ "KingsSpear": {
+  "zh": "对称长枪",
+  "en": "Symmetrical Lance",
+  "fr": "Lance symétrique",
+  "group": "Melee"
+ },
+ "Rapier": {
+  "zh": "刺剑",
+  "en": "Rapier",
+  "fr": "Rapière",
+  "group": "Melee"
+ },
+ "DashSword": {
+  "zh": "串刺之剑",
+  "en": "Meat Skewer",
+  "fr": "Perce-carne",
+  "group": "Melee"
+ },
+ "StunMace": {
+  "zh": "胡桃夹子",
+  "en": "Nutcracker",
+  "fr": "Casse noisettes",
+  "group": "Melee"
+ },
+ "BumpBoots": {
+  "zh": "斯巴达草鞋",
+  "en": "Spartan Sandals",
+  "fr": "Sandales de spartiate",
+  "group": "Melee"
+ },
+ "SpikedBoots": {
+  "zh": "钉鞋",
+  "en": "Spiked Boots",
+  "fr": "Bottes cloutées",
+  "group": "Melee"
+ },
+ "MultiKickBoots": {
+  "zh": "隼之靴",
+  "en": "Hayabusa Boots",
+  "fr": "Bottes de Hayabusa",
+  "group": "Melee"
+ },
+ "QuickFists": {
+  "zh": "隼之拳套",
+  "en": "Hayabusa Gauntlets",
+  "fr": "Gantelets de Hayabusa",
+  "group": "Melee"
+ },
+ "Whip": {
+  "zh": "瓦尔蒙特长鞭",
+  "en": "Valmont's Whip",
+  "fr": "Fouet de Valmont",
+  "group": "Melee"
+ },
+ "HookWhip": {
+  "zh": "缠绕鞭",
+  "en": "Wrenching Whip",
+  "fr": "Fouet d'entrave",
+  "group": "Melee"
+ },
+ "OilSword": {
+  "zh": "油腻之剑",
+  "en": "Oiled Sword",
+  "fr": "Epée huileuse",
+  "group": "Melee"
+ },
+ "Burner": {
+  "zh": "火把",
+  "en": "Torch",
+  "fr": "Torche",
+  "group": "Melee"
+ },
+ "LowHealth": {
+  "zh": "狂暴之刃",
+  "en": "Frantic Sword",
+  "fr": "Charognarde",
+  "group": "Melee"
+ },
+ "PerfectHalberd": {
+  "zh": "化境",
+  "en": "Flawless",
+  "fr": "Perfection",
+  "group": "Melee"
+ },
+ "BehemothHammer": {
+  "zh": "燧石",
+  "en": "Flint",
+  "fr": "Silex",
+  "group": "Melee"
+ },
+ "TentacleWhip": {
+  "zh": "触手",
+  "en": "Tentacle",
+  "fr": "Bras tentacule",
+  "group": "Melee"
+ },
+ "Pan": {
+  "zh": "平底锅",
+  "en": "Vorpan",
+  "fr": "Vorpoêle",
+  "group": "Melee"
+ },
+ "ParryBlade": {
+  "zh": "铁扇",
+  "en": "Flashing Fans",
+  "fr": "Éventails",
+  "group": "Melee"
+ },
+ "TickScytheLeft": {
+  "zh": "巨镰左爪",
+  "en": "Left Scythe Claw",
+  "fr": "Faux-griffe gauche",
+  "group": "Melee"
+ },
+ "TickScytheRight": {
+  "zh": "巨镰右爪",
+  "en": "Right Scythe Claw",
+  "fr": "Faux-griffe droite",
+  "group": "Melee"
+ },
+ "RhythmicBlade": {
+  "zh": "节奏布祖基琴",
+  "en": "Rhythm n' Bouzouki",
+  "fr": "Oud",
+  "group": "Melee"
+ },
+ "Crowbar": {
+  "zh": "撬棍",
+  "en": "Crowbar",
+  "fr": "Pied-de-biche",
+  "group": "Melee"
+ },
+ "SnakeFang": {
+  "zh": "蛇牙",
+  "en": "Snake Fangs",
+  "fr": "Crocs de serpent",
+  "group": "Melee"
+ },
+ "GiantStaff": {
+  "zh": "铁杖",
+  "en": "Iron Staff",
+  "fr": "Baton de Combat",
+  "group": "Melee"
+ },
+ "Lantern": {
+  "zh": "冥河提灯",
+  "en": "Ferryman's Lantern",
+  "fr": "Lanterne",
+  "group": "Melee"
+ },
+ "NotFlyingSword": {
+  "zh": "夜歌（手持）",
+  "en": "Serenade (in-hand)",
+  "fr": "Épée non-volante",
+  "group": "Melee"
+ },
+ "Katana": {
+  "zh": "服部的武士刀",
+  "en": "Hattori's Katana",
+  "fr": "Sabre instantané",
+  "group": "Melee"
+ },
+ "ExplosiveCrossBowOffHand": {
+  "zh": "弩柄攻击",
+  "en": "Cross Hit",
+  "fr": "Coup de crosse",
+  "group": "Melee"
+ },
+ "Tombstone": {
+  "zh": "墓碑",
+  "en": "Tombstone",
+  "fr": "Pierre tombale",
+  "group": "Melee"
+ },
+ "HeavyAxe": {
+  "zh": "烤炉之斧",
+  "en": "Oven Axe",
+  "fr": "Hache du Four",
+  "group": "Melee"
+ },
+ "Club": {
+  "zh": "牙签",
+  "en": "Toothpick",
+  "fr": "Cure-dents",
+  "group": "Melee"
+ },
+ "ClubBroken": {
+  "zh": "损坏的牙签",
+  "en": "Broken Toothpick",
+  "fr": "Cure-dents brisé",
+  "group": "Melee"
+ },
+ "MachetePistol": {
+  "zh": "砍刀与手枪",
+  "en": "Machete and Pistol",
+  "fr": "U26_MACHETE_NAME",
+  "group": "Melee"
+ },
+ "HardLightSword": {
+  "zh": "固化光剑",
+  "en": "Hard Light Sword",
+  "fr": "U26_HARDLIGHTSWORD_NAME",
+  "group": "Melee"
+ },
+ "PureNail": {
+  "zh": "纯粹骨钉",
+  "en": "Pure Nail",
+  "fr": "U26_NAIL_NAME",
+  "group": "Melee"
+ },
+ "SkulBone": {
+  "zh": "骨头",
+  "en": "Bone",
+  "fr": "U26_BONE_NAME",
+  "group": "Melee"
+ },
+ "Trident": {
+  "zh": "深渊三叉戟",
+  "en": "Abyssal Trident",
+  "fr": "Abyssal Trident",
+  "group": "Melee"
+ },
+ "HandHook": {
+  "zh": "铁钩手",
+  "en": "Hand Hook",
+  "fr": "Hand Hook",
+  "group": "Melee"
+ },
+ "Shark": {
+  "zh": "深海巨口",
+  "en": "Maw of the Deep",
+  "fr": "Maw of the Deep",
+  "group": "Melee"
+ },
+ "ElbowBlades": {
+  "zh": "带刃双拐",
+  "en": "Bladed Tonfas",
+  "fr": "Bladed Tonfas",
+  "group": "Melee"
+ },
+ "WreckingBall": {
+  "zh": "破坏球",
+  "en": "Wrecking Ball",
+  "fr": "Wrecking Ball",
+  "group": "Melee"
+ },
+ "QueenRapier": {
+  "zh": "王后刺剑",
+  "en": "Queen's Rapier",
+  "fr": "Queen's Rapier",
+  "group": "Melee"
+ },
+ "CupidityDagger": {
+  "zh": "利润匕首",
+  "en": "Dagger of Profit",
+  "fr": "U28_CUPIDITYDAGGER_NAME",
+  "group": "Melee"
+ },
+ "GoldDigger": {
+  "zh": "掘金者",
+  "en": "Gold Digger",
+  "fr": "U28_GOLDDIGGER_NAME",
+  "group": "Melee"
+ },
+ "GoldDiggerEvolved": {
+  "zh": "掘金者",
+  "en": "Gold Digger",
+  "fr": "U28_GOLDDIGGER_NAME",
+  "group": "Melee"
+ },
+ "KingScepter": {
+  "zh": "国王权杖",
+  "en": "King Scepter",
+  "fr": "U32_ KINGSCEPTER_NAME",
+  "group": "Melee"
+ },
+ "BaseballBat": {
+  "zh": "棒球棍",
+  "en": "Baseball Bat",
+  "fr": "U32_ BASEBALLBAT_NAME",
+  "group": "Melee"
+ },
+ "NunchuckPan": {
+  "zh": "双截锅",
+  "en": "Panchaku",
+  "fr": "NUNCHUCKPAN_NAME",
+  "group": "Melee"
+ },
+ "Starfury": {
+  "zh": "星怒",
+  "en": "Starfury",
+  "fr": "U32_STARFURY_NAME",
+  "group": "Melee"
+ },
+ "TPSword": {
+  "zh": "阿鲁卡多的佩剑",
+  "en": "Alucard's Sword",
+  "fr": "DLCP_TPSWORD_NAME",
+  "group": "Melee"
+ },
+ "WiggleWhip": {
+  "zh": "晨星",
+  "en": "Morning Star",
+  "fr": "DLCP_WIGGLEWHIP_NAME",
+  "group": "Melee"
+ },
+ "Bible": {
+  "zh": "圣书",
+  "en": "Bible",
+  "fr": "DLCP_BIBLE_NAME",
+  "group": "Melee"
+ },
+ "SnakeSwordWeapon": {
+  "zh": "鞭剑，剑形态",
+  "en": "Whip Sword, sword form",
+  "fr": "DLCP_SNAKE_SWORD_NAME",
+  "group": "Melee"
+ },
+ "SnakeSwordWeaponAlt": {
+  "zh": "鞭剑，鞭形态",
+  "en": "Whip Sword, whip form",
+  "fr": "DLCP_SNAKE_SWORD_ALT_NAME",
+  "group": "Melee"
+ },
+ "SnakeSwordSwap": {
+  "zh": "转换形态",
+  "en": "Transformation",
+  "fr": "DLCP_SNAKE_SWORD_SWAP_NAME",
+  "group": "Melee"
+ },
+ "VampireKiller": {
+  "zh": "吸血鬼杀手",
+  "en": "Vampire Killer",
+  "fr": "DLCP_VAMPIRE_KILLER_NAME",
+  "group": "Melee"
+ },
+ "AdeleScythe": {
+  "zh": "死神巨镰",
+  "en": "Death's Scythe",
+  "fr": "DLCP_ADELE_SCYTHE_NAME",
+  "group": "Melee"
+ },
+ "RichterVampireKiller": {
+  "zh": "吸血鬼杀手",
+  "en": "Vampire Killer",
+  "fr": "DLCP_RICHTER_VAMPIRE_KILLER_NAME",
+  "group": "Melee"
+ },
+ "CombinedTickScythe": {
+  "zh": "巨镰利爪",
+  "en": "Scythe Claw",
+  "fr": "U34_COMBINED_TICK_SCYTHE_NAME",
+  "group": "Melee"
+ },
+ "Pistol": {
+  "zh": "手枪",
+  "en": "Pistol",
+  "fr": "U34_PISTOL_NAME",
+  "group": "Melee"
+ },
+ "Scissor": {
+  "zh": "裁缝剪刀",
+  "en": "Sewing Scissors",
+  "fr": "U34_SCISSOR_NAME",
+  "group": "Melee"
+ },
+ "Comb": {
+  "zh": "巨型梳子",
+  "en": "Giant Comb",
+  "fr": "U34_COMB_NAME",
+  "group": "Melee"
+ },
+ "Misericord": {
+  "zh": "慈悲",
+  "en": "Misericorde",
+  "fr": "U35_MISERICORD_NAME",
+  "group": "Melee"
+ },
+ "SlowOrb": {
+  "zh": "死亡之球",
+  "en": "Death Orb",
+  "fr": "Orbe de mort",
+  "group": "Power"
+ },
+ "Tornado": {
+  "zh": "旋风",
+  "en": "Tornado",
+  "fr": "Tornade",
+  "group": "Power"
+ },
+ "KnivesCircle": {
+  "zh": "圆舞飞刀",
+  "en": "Knife Dance",
+  "fr": "Danse des couteaux",
+  "group": "Power"
+ },
+ "DamageBuff": {
+  "zh": "堕落力量",
+  "en": "Corrupted Power",
+  "fr": "Puissance corrompue",
+  "group": "Power"
+ },
+ "LeechBuff": {
+  "zh": "吸血",
+  "en": "Vampirism",
+  "fr": "Vampirisme",
+  "group": "Power"
+ },
+ "ExtraHeal": {
+  "zh": "药剂",
+  "en": "Tonic",
+  "fr": "Tonique",
+  "group": "Power"
+ },
+ "BulletKiller": {
+  "zh": "飞箭反弹",
+  "en": "Deflector",
+  "fr": "Déflecteur",
+  "group": "Power"
+ },
+ "Hook": {
+  "zh": "抓钩",
+  "en": "Grappling Hook",
+  "fr": "Grappin",
+  "group": "Power"
+ },
+ "BackBlink": {
+  "zh": "位移",
+  "en": "Phaser",
+  "fr": "Déphasage",
+  "group": "Power"
+ },
+ "TimeDistorsion": {
+  "zh": "时间扭曲",
+  "en": "Temporal Distortion",
+  "fr": "Distorsion temporelle",
+  "group": "Power"
+ },
+ "ToxicCloud": {
+  "zh": "腐蚀毒云",
+  "en": "Corrosive Cloud",
+  "fr": "Nuage corrosif",
+  "group": "Power"
+ },
+ "DamageAura": {
+  "zh": "撕裂光环",
+  "en": "Lacerating Aura",
+  "fr": "Aura de lacération",
+  "group": "Power"
+ },
+ "Shockwave": {
+  "zh": "阻隔波",
+  "en": "Wave of Denial",
+  "fr": "Onde de déni",
+  "group": "Power"
+ },
+ "Wings": {
+  "zh": "乌鸦之翼",
+  "en": "Wings of the Crow",
+  "fr": "Ailes de Corbeau",
+  "group": "Power"
+ },
+ "ComboMult": {
+  "zh": "额外分数",
+  "en": "Points Bonus",
+  "fr": "Bonus de points",
+  "group": "Power"
+ },
+ "Pokecharge": {
+  "zh": "图纸取出器",
+  "en": "Blueprint Extractor",
+  "fr": "Extraction de schéma",
+  "group": "Power"
+ },
+ "Map": {
+  "zh": "被遗忘的地图",
+  "en": "Forgotten Map",
+  "fr": "Plan oublié",
+  "group": "Power"
+ },
+ "Owl": {
+  "zh": "战争巨枭",
+  "en": "Great Owl of War",
+  "fr": "Grand-duc de combat",
+  "group": "Power"
+ },
+ "OwlUp": {
+  "zh": "战争巨枭",
+  "en": "Great Owl of War",
+  "fr": "Grand-duc de combat",
+  "group": "Power"
+ },
+ "Chicken": {
+  "zh": "地狱小鸡！",
+  "en": "Infernal Chicken!",
+  "fr": "Poulet infernal",
+  "group": "Power"
+ },
+ "SpeedRunner": {
+  "zh": "速度",
+  "en": "Velocity",
+  "fr": "Prestance",
+  "group": "Power"
+ },
+ "Dash": {
+  "zh": "极速",
+  "en": "Lightspeed",
+  "fr": "Assault",
+  "group": "Power"
+ },
+ "BackDash": {
+  "zh": "返回",
+  "en": "Back",
+  "fr": "Retour",
+  "group": "Power"
+ },
+ "GiantWhistle": {
+  "zh": "巨人口哨",
+  "en": "Giant Whistle",
+  "fr": "Sifflet du géant",
+  "group": "Power"
+ },
+ "SeismicStomp": {
+  "zh": "震地冲击",
+  "en": "Telluric Shock",
+  "fr": "Impact Tellurique",
+  "group": "Power"
+ },
+ "CollectorSpin": {
+  "zh": "收藏家的针筒",
+  "en": "Collector's Syringe",
+  "fr": "Seringue du Collecteur",
+  "group": "Power"
+ },
+ "SmokeBomb": {
+  "zh": "烟雾弹",
+  "en": "Smoke Bomb",
+  "fr": "Fumigène",
+  "group": "Power"
+ },
+ "SpawnFriendlyHardy": {
+  "zh": "蘑菇君",
+  "en": "Mushroom Boi!",
+  "fr": "Champignon protecteur",
+  "group": "Power"
+ },
+ "ExplodeFriendlyHardy": {
+  "zh": "蘑菇君",
+  "en": "Mushroom Boi!",
+  "fr": "Champignon protecteur",
+  "group": "Power"
+ },
+ "IceArmor": {
+  "zh": "寒冰铠甲",
+  "en": "Ice Armor",
+  "fr": "Armure de glace",
+  "group": "Power"
+ },
+ "LightningRod": {
+  "zh": "引雷针",
+  "en": "Lightning Rods",
+  "fr": "Paratonnerre",
+  "group": "Power"
+ },
+ "GardenerSickles": {
+  "zh": "稻草人镰刀",
+  "en": "Scarecrow's Sickles",
+  "fr": "Les Faucilles du Jardinier",
+  "group": "Power"
+ },
+ "FlyingSword": {
+  "zh": "夜歌",
+  "en": "Serenade",
+  "fr": "Épée volante",
+  "group": "Power"
+ },
+ "FlyingSwordCallback": {
+  "zh": "夜歌",
+  "en": "Serenade",
+  "fr": "Épée volante",
+  "group": "Power"
+ },
+ "BubbleShieldPower": {
+  "zh": "茧",
+  "en": "Cocoon",
+  "fr": "Bouclier Universel",
+  "group": "Power"
+ },
+ "FaceFlask": {
+  "zh": "拍脸血瓶",
+  "en": "Face Flask",
+  "fr": "U26_FACEFLASK_NAME",
+  "group": "Power"
+ },
+ "PolloPower": {
+  "zh": "小鸡之力",
+  "en": "Pollo Power",
+  "fr": "U26_POLLOPOWER_NAME",
+  "group": "Power"
+ },
+ "SpawnLilStaphy": {
+  "zh": "抱腿兽",
+  "en": "Leghugger",
+  "fr": "Leghugger",
+  "group": "Power"
+ },
+ "LilStaphyStab": {
+  "zh": "抱腿兽",
+  "en": "Leghugger",
+  "fr": "Leghugger",
+  "group": "Power"
+ },
+ "SpawnAdultLilStaphy": {
+  "zh": "抱腿兽",
+  "en": "Leghugger",
+  "fr": "Leghugger",
+  "group": "Power"
+ },
+ "AdultLilStaphyStab": {
+  "zh": "抱腿兽",
+  "en": "Leghugger",
+  "fr": "Leghugger",
+  "group": "Power"
+ },
+ "DiverseDeckJuggernaut": {
+  "zh": "壁垒",
+  "en": "Barricade",
+  "fr": "U32_DIVERSEDECKJUGGERNAUT_NAME",
+  "group": "Power"
+ },
+ "DiverseDeckCatalyst": {
+  "zh": "催化剂",
+  "en": "Catalyst",
+  "fr": "U32_DIVERSEDECKCATALYST_NAME",
+  "group": "Power"
+ },
+ "DiverseDeckElectro": {
+  "zh": "电动力学",
+  "en": "Electrodynamics",
+  "fr": "U32_DIVERSEDECKELECTRO_NAME",
+  "group": "Power"
+ },
+ "DiverseDeckWatcher": {
+  "zh": "先见之明",
+  "en": "Foresight",
+  "fr": "U32_DIVERSEDECK WATCHER_NAME",
+  "group": "Power"
+ },
+ "Taunt": {
+  "zh": "挑衅",
+  "en": "Taunt",
+  "fr": "U31_TAUNT_NAME",
+  "group": "Power"
+ },
+ "BouncingStone": {
+  "zh": "跳矿石",
+  "en": "Rebound Stone",
+  "fr": "DLCP_BOUCING_STONE_NAME",
+  "group": "Power"
+ },
+ "SpawnCat": {
+  "zh": "玛莉亚的猫",
+  "en": "Maria's Cat",
+  "fr": "DLCP_CAT_NAME",
+  "group": "Power"
+ },
+ "CatAttack": {
+  "zh": "玛莉亚的猫",
+  "en": "Maria's Cat",
+  "fr": "DLCP_CAT_NAME",
+  "group": "Power"
+ },
+ "BatVolley": {
+  "zh": "蝙蝠群",
+  "en": "Bat Volley",
+  "fr": "DLCP_BAT_VOLLEY_NAME",
+  "group": "Power"
+ },
+ "RichterCross": {
+  "zh": "十字架",
+  "en": "Cross",
+  "fr": "DLCP_CROSS_NAME",
+  "group": "Power"
+ },
+ "Indulgence": {
+  "zh": "纵容",
+  "en": "Indulgence",
+  "fr": "U35_INDULGENCE_NAME",
+  "group": "Power"
+ },
+ "StartBow": {
+  "zh": "初学者弓箭",
+  "en": "Beginner's Bow",
+  "fr": "Arc du fils du geolier",
+  "group": "Ranged"
+ },
+ "DualBow": {
+  "zh": "多头弓",
+  "en": "Multiple-nocks Bow",
+  "fr": "Arc à multiples encoches",
+  "group": "Ranged"
+ },
+ "InfiniteBow": {
+  "zh": "无限箭制弓",
+  "en": "Bow and Endless Quiver",
+  "fr": "Arc et carquois sans fond",
+  "group": "Ranged"
+ },
+ "LongBow": {
+  "zh": "猎人长弓",
+  "en": "Marksman's Bow",
+  "fr": "Arc de tireur d'élite",
+  "group": "Ranged"
+ },
+ "SonicCrossbow": {
+  "zh": "音速卡宾枪",
+  "en": "Sonic Carbine",
+  "fr": "Carabine sonique",
+  "group": "Ranged"
+ },
+ "CloseCombatBow": {
+  "zh": "步兵短弓",
+  "en": "Infantry Bow",
+  "fr": "Arc de fantassin",
+  "group": "Ranged"
+ },
+ "FastBow": {
+  "zh": "迅捷之弓",
+  "en": "Quick Bow",
+  "fr": "Arc rapide",
+  "group": "Ranged"
+ },
+ "FrostBow": {
+  "zh": "冰之弓",
+  "en": "Ice Bow",
+  "fr": "Arc de glace",
+  "group": "Ranged"
+ },
+ "CrossBow": {
+  "zh": "重型弩弓",
+  "en": "Heavy Crossbow",
+  "fr": "Arbalète lourde",
+  "group": "Ranged"
+ },
+ "CrossBowOffHand": {
+  "zh": "重新上弹",
+  "en": "Reload",
+  "fr": "Rechargement",
+  "group": "Ranged"
+ },
+ "MultiCrossBow": {
+  "zh": "连射弩",
+  "en": "Repeater Crossbow",
+  "fr": "Arbalète à répétition",
+  "group": "Ranged"
+ },
+ "MultiCrossBowOffHand": {
+  "zh": "弩箭连射",
+  "en": "Quiver of Bolts",
+  "fr": "Volée de carreaux",
+  "group": "Ranged"
+ },
+ "FrostCrossBow": {
+  "zh": "寒冰弩",
+  "en": "Ice Crossbow",
+  "fr": "Arbalète de glace",
+  "group": "Ranged"
+ },
+ "FrostCrossBowOffHand": {
+  "zh": "穿刺射击",
+  "en": "Piercing Shot",
+  "fr": "Tir perçant",
+  "group": "Ranged"
+ },
+ "ExplosiveCrossBow": {
+  "zh": "爆炸十字弓",
+  "en": "Explosive Crossbow",
+  "fr": "Arbalète explosive",
+  "group": "Ranged"
+ },
+ "AlchemicGun": {
+  "zh": "炼金卡宾枪",
+  "en": "Alchemic Carbine",
+  "fr": "Pistolet alchimique",
+  "group": "Ranged"
+ },
+ "Boomerang": {
+  "zh": "回旋镖",
+  "en": "Boomerang",
+  "fr": "Boomerang",
+  "group": "Ranged"
+ },
+ "BleedAxe": {
+  "zh": "放血",
+  "en": "Hemorrhage",
+  "fr": "Ventrèche",
+  "group": "Ranged"
+ },
+ "GodAxe": {
+  "zh": "Boy之斧",
+  "en": "The Boy's Axe",
+  "fr": "Hache de Boï",
+  "group": "Ranged"
+ },
+ "ThrowingSpear": {
+  "zh": "战争投枪",
+  "en": "War Javelin",
+  "fr": "Javelot de guerre",
+  "group": "Ranged"
+ },
+ "MarkBow": {
+  "zh": "北斗之弓",
+  "en": "Hokuto's Bow",
+  "fr": "Arc du Hokuto",
+  "group": "Ranged"
+ },
+ "PreciseBow": {
+  "zh": "钢铁意志",
+  "en": "Nerves of Steel",
+  "fr": "Nerfs d'acier",
+  "group": "Ranged"
+ },
+ "ThrowingKnife": {
+  "zh": "飞刀",
+  "en": "Throwing Knife",
+  "fr": "Couteau de lancer",
+  "group": "Ranged"
+ },
+ "LightningWhip": {
+  "zh": "电鞭",
+  "en": "Electric Whip",
+  "fr": "Fouet électrique",
+  "group": "Ranged"
+ },
+ "ThrowingTorch": {
+  "zh": "投掷火把",
+  "en": "Firebrands",
+  "fr": "Torches de lancer",
+  "group": "Ranged"
+ },
+ "ThrowingIce": {
+  "zh": "冰霜碎片",
+  "en": "Ice Shards",
+  "fr": "Éclats de glace",
+  "group": "Ranged"
+ },
+ "FireBall": {
+  "zh": "焰火制造",
+  "en": "Pyrotechnics",
+  "fr": "Pyrotechnie",
+  "group": "Ranged"
+ },
+ "Lightning": {
+  "zh": "闪电光束",
+  "en": "Lightning Bolt",
+  "fr": "Eclair",
+  "group": "Ranged"
+ },
+ "FlameThrower": {
+  "zh": "火焰喷射",
+  "en": "Fire Blast",
+  "fr": "Lance-flammes",
+  "group": "Ranged"
+ },
+ "Freeze": {
+  "zh": "冰霜爆破",
+  "en": "Frost Blast",
+  "fr": "Congélation",
+  "group": "Ranged"
+ },
+ "MagicSalve": {
+  "zh": "魔法飞弹",
+  "en": "Magic Missiles",
+  "fr": "Missiles magiques",
+  "group": "Ranged"
+ },
+ "Blowgun": {
+  "zh": "吹箭",
+  "en": "Blowgun",
+  "fr": "Sarbacane",
+  "group": "Ranged"
+ },
+ "BarrelLauncher": {
+  "zh": "木桶发射器",
+  "en": "Barrel Launcher",
+  "fr": "Lance tonneau",
+  "group": "Ranged"
+ },
+ "LanternOffHand": {
+  "zh": "灵魂发射",
+  "en": "Soul Shot",
+  "fr": "Lancer d'âme",
+  "group": "Ranged"
+ },
+ "HardLightGun": {
+  "zh": "固化光枪",
+  "en": "Hard Light Gun",
+  "fr": "U26_HARDLIGHTGUN_NAME",
+  "group": "Ranged"
+ },
+ "ThrowingCards": {
+  "zh": "致命牌组",
+  "en": "Killing Deck",
+  "fr": "Killing Deck",
+  "group": "Ranged"
+ },
+ "HeavyBow": {
+  "zh": "镀金弓",
+  "en": "Gilded Yumi",
+  "fr": "Gilded Yumi",
+  "group": "Ranged"
+ },
+ "MoneyShooter": {
+  "zh": "金钱射手",
+  "en": "Money Shooter",
+  "fr": "U28_MONEYSHOOTER_NAME",
+  "group": "Ranged"
+ },
+ "MagicBow": {
+  "zh": "魔法弓",
+  "en": "Magic Bow",
+  "fr": "Magic Bow",
+  "group": "Ranged"
+ },
+ "ThrowableStuff": {
+  "zh": "可投掷物品",
+  "en": "Throwable Objects",
+  "fr": "U32_ THROWABLESTUFF_NAME",
+  "group": "Ranged"
+ },
+ "LaserGlaive": {
+  "zh": "激光月刃",
+  "en": "Laser Glaive",
+  "fr": "U32_LASERGLAIVE_NAME",
+  "group": "Ranged"
+ },
+ "HydraSpell": {
+  "zh": "危机符文",
+  "en": "Peril Glyphs",
+  "fr": "U31_HYDRASPELL_NAME",
+  "group": "Ranged"
+ },
+ "Cross": {
+  "zh": "十字架",
+  "en": "Cross",
+  "fr": "DLCP_CROSS_NAME",
+  "group": "Ranged"
+ },
+ "ThrowingAxe": {
+  "zh": "投斧",
+  "en": "Throwing Axe",
+  "fr": "DLCP_THROWINGAXE_NAME",
+  "group": "Ranged"
+ },
+ "MedusaHead": {
+  "zh": "美杜莎之首",
+  "en": "Medusa's Head",
+  "fr": "DLCP_MEDUSAHEAD_NAME",
+  "group": "Ranged"
+ },
+ "Anathema": {
+  "zh": "革籍",
+  "en": "Anathema",
+  "fr": "DLCP_ANATHEMA_NAME",
+  "group": "Ranged"
+ },
+ "StartShield": {
+  "zh": "老木盾",
+  "en": "Old Wooden Shield",
+  "fr": "Vieux bouclier en bois",
+  "group": "Shield"
+ },
+ "WarriorShield": {
+  "zh": "前线盾",
+  "en": "Front Line Shield",
+  "fr": "Bouclier de première ligne",
+  "group": "Shield"
+ },
+ "Shield": {
+  "zh": "击晕盾",
+  "en": "Cudgel",
+  "fr": "Assommoir",
+  "group": "Shield"
+ },
+ "AreaShield": {
+  "zh": "惩罚",
+  "en": "Punishment",
+  "fr": "Punition",
+  "group": "Shield"
+ },
+ "BumpShield": {
+  "zh": "猛推盾",
+  "en": "Knockback Shield",
+  "fr": "Bouclier de dégagement",
+  "group": "Shield"
+ },
+ "Rampart": {
+  "zh": "壁垒",
+  "en": "Rampart",
+  "fr": "Rempart",
+  "group": "Shield"
+ },
+ "DashShield": {
+  "zh": "突击盾",
+  "en": "Assault Shield",
+  "fr": "Bouclier d'assaut",
+  "group": "Shield"
+ },
+ "BloodShield": {
+  "zh": "鲜血盾",
+  "en": "Bloodthirsty Shield",
+  "fr": "Bouclier sanguinaire",
+  "group": "Shield"
+ },
+ "GreedShield": {
+  "zh": "贪婪盾",
+  "en": "Greed Shield",
+  "fr": "Bouclier de cupidité",
+  "group": "Shield"
+ },
+ "SpikeShield": {
+  "zh": "带刺盾",
+  "en": "Spiked Shield",
+  "fr": "Bouclier à pointes",
+  "group": "Shield"
+ },
+ "ParryShield": {
+  "zh": "反击盾",
+  "en": "Parry Shield",
+  "fr": "Bouclier de contre",
+  "group": "Shield"
+ },
+ "HoldShield": {
+  "zh": "力场盾",
+  "en": "Force Shield",
+  "fr": "Bubulle",
+  "group": "Shield"
+ },
+ "ThunderShield": {
+  "zh": "雷盾",
+  "en": "Thunder Shield",
+  "fr": "Bouclier foudroyant",
+  "group": "Shield"
+ },
+ "IceShield": {
+  "zh": "寒冰盾",
+  "en": "Ice Shield",
+  "fr": "Bouclier glaçant",
+  "group": "Shield"
+ },
+ "AlucardShield": {
+  "zh": "阿鲁卡多的盾",
+  "en": "Alucard's Shield",
+  "fr": "DLCP_ALUCARD_SHIELD_NAME",
+  "group": "Shield"
+ },
+ "PrisonerCloth": {
+  "zh": "囚者颈环",
+  "en": "Prisoner's Collar",
+  "fr": "Collier de prisonnier",
+  "group": "Talisman"
+ },
+ "TwitchTalisman": {
+  "zh": "社区戒指",
+  "en": "Community ring",
+  "fr": "Anneau de la Communauté",
+  "group": "Talisman"
+ },
+ "Talisman1": {
+  "zh": "红宝石护符",
+  "en": "Ruby Amulet",
+  "fr": "Talisman de rubis",
+  "group": "Talisman"
+ },
+ "Talisman2": {
+  "zh": "黄宝石护符",
+  "en": "Topaz Amulet",
+  "fr": "Talisman de topaze",
+  "group": "Talisman"
+ },
+ "Talisman3": {
+  "zh": "蓝宝石护符",
+  "en": "Sapphire Amulet",
+  "fr": "Talisman de saphir",
+  "group": "Talisman"
+ },
+ "Talisman4": {
+  "zh": "黄金护符",
+  "en": "Golden Amulet",
+  "fr": "Talisman aurifère",
+  "group": "Talisman"
+ },
+ "Talisman5": {
+  "zh": "月光石护符",
+  "en": "Moonstone Amulet",
+  "fr": "Talisman de pierre de lune",
+  "group": "Talisman"
+ },
+ "Immortality": {
+  "zh": "\"Ygdar Orus Li Ox !\"",
+  "en": "\"Ygdar Orus Li Ox!\"",
+  "fr": "\"Ygdar Orus Li Ox !\"",
+  "group": "Talisman"
+ }
+}

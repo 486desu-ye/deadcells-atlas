@@ -1,0 +1,18 @@
+# Desktop build & publish outputs (upload desktop/dist as a GitHub Release zip instead)
+desktop/dist/
+desktop/app/bin/
+desktop/app/obj/
+
+# Python / PyInstaller build artifacts
+desktop/parser/build/
+desktop/parser/dist/
+*.spec
+__pycache__/
+*.py[cod]
+
+# Local scratch / IDE / OS files
+_review_mutations.cjs
+.vs/
+.vscode/
+Thumbs.db
+.DS_Store

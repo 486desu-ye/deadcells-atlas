@@ -1,0 +1,38 @@
+Dead Cells Atlas Desktop - third-party components
+=================================================
+
+Dead Cells Atlas Desktop bundles the following third-party components.
+
+1. hxbit / alivecells save parser
+   Files: desktop/parser/hxbit/*
+   Source: https://github.com/N3rdL0rd/alivecells (savetool/web/py/hxbit)
+   License: MIT
+   Copyright (c) 2024 N3rdL0rd
+   The full MIT license text is in desktop/parser/hxbit/LICENSE (source
+   tree) and alongside this file as LICENSE-hxbit.txt (published desktop).
+
+2. Microsoft Edge WebView2 SDK
+   Microsoft.Web.WebView2.Core / WinForms / Loader
+   Copyright (c) Microsoft Corporation.
+   The WebView2 Runtime is a separate redistributable installed with
+   Microsoft Edge / Windows. The SDK is used under Microsoft's WebView2
+   license terms.
+
+3. .NET 6 runtime (self-contained publish)
+   Copyright (c) .NET Foundation and contributors.
+   License: MIT (see https://github.com/dotnet/runtime/blob/main/LICENSE.TXT).
+
+4. PyInstaller bootloader (inside save_reader.exe)
+   Copyright (c) PyInstaller Development Team.
+   The bootloader is distributed under GPLv2 with the PyInstaller
+   exception that allows bundling proprietary applications. The Python
+   interpreter and standard library inside the same executable are
+   distributed under the Python Software Foundation License.
+
+5. Dead Cells names, icons, artwork and game data
+   Copyright Motion Twin / Evil Empire. This companion is an unofficial,
+   non-commercial reference tool. The web atlas already carries the
+   original asset notices; see README.txt in the project root.
+
+No game files are modified. The save reader only reads user_*.dat and
+never writes to a save file or to the game process.

@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>死亡细胞 · 地图志 | Dead Cells Biome Atlas</title>
+<meta name="description" content="《死亡细胞》离线图鉴：生物群系卷轴地图、Boss 路线、变异 / Boss / 怪物 / 武器图鉴、隐藏成就与起源细胞难度对照。">
+<!-- 纯静态、零外部依赖：样式/脚本/图片/数据全部随目录提供，可直接双击打开或放到任意静态服务器 -->
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="desktop-live.css">
+<script>if (window.chrome && window.chrome.webview) document.documentElement.classList.add('desktop-shell');</script>
+</head>
+<body data-bc="0">
+
+<!-- ============ 全局纹理 ============ -->
+<div class="fx-scan" aria-hidden="true"></div>
+<div class="fx-vignette" aria-hidden="true"></div>
+<div class="fx-dither" aria-hidden="true"></div>
+
+<!-- ============ 像素图标库 ============ -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-scroll" viewBox="0 0 16 16">
+    <rect x="3" y="2" width="10" height="12" fill="#e9e0c9"/>
+    <rect x="3" y="2" width="10" height="2" fill="#b3aa94"/>
+    <rect x="3" y="12" width="10" height="2" fill="#b3aa94"/>
+    <rect x="5" y="6" width="6" height="1" fill="#8c8474"/>
+    <rect x="5" y="8" width="4" height="1" fill="#8c8474"/>
+  </symbol>
+  <symbol id="i-dual" viewBox="0 0 16 16">
+    <rect x="2" y="4" width="7" height="10" fill="#5f8f8c"/>
+    <rect x="2" y="4" width="7" height="2" fill="#3f6663"/>
+    <rect x="7" y="2" width="7" height="10" fill="#c8a06a"/>
+    <rect x="7" y="2" width="7" height="2" fill="#9b7746"/>
+    <rect x="9" y="6" width="3" height="1" fill="#7a5c34"/>
+  </symbol>
+  <symbol id="i-frag" viewBox="0 0 16 16">
+    <path d="M9 1 L14 7 L10 15 L4 11 L5 4 Z" fill="#9fae86"/>
+    <path d="M9 1 L10 6 L14 7 Z" fill="#c8d4a8"/>
+  </symbol>
+  <symbol id="i-lock" viewBox="0 0 16 16">
+    <rect x="4" y="7" width="8" height="7" fill="#8b8577"/>
+    <rect x="5" y="3" width="6" height="4" fill="none" stroke="#8b8577" stroke-width="2"/>
+    <rect x="7" y="9" width="2" height="3" fill="#2b2620"/>
+  </symbol>
+  <symbol id="i-skull" viewBox="0 0 16 16">
+    <path d="M3 7a5 5 0 0 1 10 0v3l-2 1v2H5v-2L3 10Z" fill="#e9e0c9"/>
+    <rect x="5" y="7" width="2" height="2" fill="#1a1d21"/>
+    <rect x="9" y="7" width="2" height="2" fill="#1a1d21"/>
+    <rect x="7" y="10" width="2" height="2" fill="#1a1d21"/>
+  </symbol>
+  <symbol id="i-cell" viewBox="0 0 16 16">
+    <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/>
+    <circle cx="8" cy="8" r="2" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 16 16">
+    <path d="M2 7h8V4l4 4-4 4V9H2z" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="hero-art" aria-hidden="true"></div>
+  <div class="hero-grad" aria-hidden="true"></div>
+  <div class="embers" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+
+  <div class="hero-inner">
+    <p class="kicker">DEAD CELLS <span>/</span> BIOME ATLAS <span>/</span> v3.5</p>
+    <h1>
+      <span class="h1-cn">死亡细胞</span>
+      <em class="h1-sub">地图志</em>
+    </h1>
+    <p class="hero-lead">
+      从被囚者的牢房一路爬到观星台，探索岛屿区域与十条 Boss 路线。<br>
+      拖动下方的卷轴，往玻璃管里注入起源细胞——看这座岛如何一层层变难。
+    </p>
+
+    <div class="hero-hud">
+      <div class="hud-cell">
+        <span class="hud-label">BOSS STEM CELL</span>
+        <div class="hud-pips" id="heroPips"></div>
+      </div>
+      <div class="hud-sep"></div>
+      <div class="hud-cell">
+        <span class="hud-label">当前难度</span>
+        <strong id="heroDiff">普通 · Normal</strong>
+      </div>
+      <div class="hud-cell">
+        <span class="hud-label">细胞掉落</span>
+        <strong id="heroMult">×1</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-foot">
+    <span>SCROLL DOWN</span>
+    <span class="hero-arrow">↓</span>
+  </div>
+</header>
+
+<!-- ============ 吸顶难度条 ============ -->
+<div class="hudbar" id="hudBar">
+  <div class="hudbar-in">
+    <div class="hudbar-left">
+      <span class="hudbar-title">注入起源细胞</span>
+      <div class="pips" id="pips" role="group" aria-label="Boss 起源细胞数量"></div>
+    </div>
+    <div class="hudbar-right">
+      <span class="tag-diff" id="tagDiff">普通</span>
+      <span class="tag-mult" id="tagMult">细胞 ×1</span>
+      <nav class="hudnav" aria-label="页面导航">
+        <a href="#live" id="navLive" hidden>实时</a>
+        <a href="#atlas">卷轴</a>
+        <a href="#routes">路线</a>
+        <a href="#mutations">变异</a>
+        <a href="#bosses">Boss</a>
+        <a href="#enemies">怪物</a>
+        <a href="#weapons">武器</a>
+        <a href="#achievements">成就</a>
+        <a href="#mods">难度</a>
+      </nav>
+    </div>
+  </div>
+  <div class="hudbar-line"><i id="hudLine"></i></div>
+</div>
+
+<main>
+  <!-- ============ 桌面端：存档实时面板 ============ -->
+  <section class="section live-sec" id="live" aria-labelledby="liveTitle" hidden>
+    <div class="sec-head live-head">
+      <div>
+        <p class="sec-kicker">LIVE SAVE PANEL</p>
+        <h2 id="liveTitle">存档实时面板</h2>
+      </div>
+      <div class="live-status" id="liveStatus"><i class="dot"></i><span id="liveStatusText">等待桌面端连接…</span></div>
+    </div>
+
+    <div class="live-empty" id="liveEmpty" hidden></div>
+
+    <div class="live-grid" id="liveContent" hidden>
+      <article class="live-card live-map-card" aria-labelledby="liveLevelName">
+        <div class="live-card-head">
+          <span class="live-k">当前地图</span>
+          <span class="live-tags" id="liveLevelTags"></span>
+        </div>
+        <div class="live-map-body">
+          <div class="live-map-art" id="liveMapArt"></div>
+          <div class="live-map-main">
+            <h3 id="liveLevelName">—</h3>
+            <p class="live-en" id="liveLevelEn"></p>
+            <div class="live-scroll-wrap">
+              <span class="live-scroll-k" id="liveScrollK">当前地图固定卷轴</span>
+              <div class="live-scroll-row" id="liveMapScrolls"></div>
+            </div>
+          </div>
+        </div>
+        <div class="live-bc-row">
+          <span class="live-bc-label">Boss 细胞</span>
+          <div class="live-bc" id="liveBc" role="group" aria-label="地图卷轴对应难度"></div>
+          <span class="live-bc-note" id="liveBcNote"></span>
+        </div>
+        <div class="live-card-foot">
+          <button type="button" class="live-link" id="liveOpenBiome">查看该地图详情 →</button>
+          <span class="live-raw" id="liveLevelRaw"></span>
+        </div>
+      </article>
+
+      <article class="live-card live-stats-card" aria-labelledby="liveStatsTitle">
+        <div class="live-card-head">
+          <span class="live-k" id="liveStatsTitle">当前属性</span>
+          <span class="live-tags" id="liveStatsTags"></span>
+        </div>
+        <div class="live-stats" id="liveStats"></div>
+        <p class="live-hint" id="liveStatsHint"></p>
+        <div class="live-runinfo" id="liveRunInfo"></div>
+      </article>
+
+      <article class="live-card live-loadout-card" aria-labelledby="liveLoadoutTitle">
+        <div class="live-card-head">
+          <span class="live-k" id="liveLoadoutTitle">当前装备</span>
+          <span class="live-tags" id="liveLoadoutTags"></span>
+        </div>
+        <div class="live-loadout" id="liveLoadout"></div>
+      </article>
+
+      <article class="live-card live-mut-card" aria-labelledby="liveMutTitle">
+        <div class="live-card-head">
+          <span class="live-k" id="liveMutTitle">变异推荐</span>
+          <span class="live-tags" id="liveMutTags"></span>
+        </div>
+        <div class="live-muts" id="liveRecs"></div>
+        <p class="live-hint" id="liveMutHint"></p>
+      </article>
+    </div>
+
+    <div class="live-foot">
+      <p class="live-foot-note">数据来自游戏存档，只在游戏写入存档时刷新（进入区域、过门、返回主菜单等）。全程只读，不会修改存档。</p>
+      <div class="live-actions">
+        <button type="button" class="btn-ghost" id="liveMiniMode" aria-pressed="false">小窗模式</button>
+        <button type="button" class="btn-ghost" id="liveTopMost" aria-pressed="false">窗口置顶</button>
+        <button type="button" class="btn-ghost" id="livePickSave">选择存档</button>
+        <button type="button" class="btn-ghost" id="liveAutoSave">自动定位</button>
+        <button type="button" class="btn-ghost" id="liveRefresh">重新检测</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 难度修正 ============ -->
+  <section class="section mods-sec" id="mods">
+    <div class="sec-head">
+      <div>
+        <p class="sec-kicker">DIFFICULTY MODIFIERS</p>
+        <h2>当前难度下，岛规变了什么</h2>
+      </div>
+      <p class="sec-note">数值随上方起源细胞数量实时变化。<br>标注「—」表示该难度尚无此机制。</p>
+    </div>
+
+    <div class="mod-grid" id="modGrid"></div>
+
+    <div class="path-unlock">
+      <span class="path-unlock-k">通路与解锁</span>
+      <p id="pathUnlock">0 BC 无额外通路，全部区域按基础连线开放。</p>
+    </div>
+  </section>
+
+  <!-- ============ 卷轴地图 ============ -->
+  <section class="section atlas-sec" id="atlas">
+    <div class="sec-head">
+      <div>
+        <p class="sec-kicker">THE ISLAND · SCROLL</p>
+        <h2>岛屿卷轴</h2>
+      </div>
+      <p class="sec-note">横向为流程深度，纵向展示同阶段区域。<br>部分路线会跳过某些阶段或进入特殊区域。</p>
+    </div>
+
+    <div class="atlas-tools">
+      <div class="tools-left">
+        <span class="chip-live"><i class="dot"></i><span id="atlasBc">0 BC · 普通</span></span>
+        <span class="tools-count" id="atlasCount">37 个区域条目</span>
+      </div>
+      <div class="tools-right">
+        <button class="btn-ghost" id="btnReset" type="button">重置视图</button>
+        <span class="tools-drag">拖动 / 滚轮横向浏览</span>
+      </div>
+    </div>
+
+    <div class="scroll-wrap">
+      <button class="scroll-btn prev" id="btnPrev" type="button" aria-label="向左滚动">‹</button>
+      <div class="scroll" id="scroll" tabindex="0" aria-label="生物群系卷轴"></div>
+      <button class="scroll-btn next" id="btnNext" type="button" aria-label="向右滚动">›</button>
+    </div>
+
+    <div class="legend">
+      <span><svg><use href="#i-scroll"/></svg> 力量卷轴</span>
+      <span><svg><use href="#i-dual"/></svg> 双属性卷轴</span>
+      <span><svg><use href="#i-frag"/></svg> 卷轴碎片</span>
+      <span><svg><use href="#i-lock"/></svg> 细胞门（未解锁 / 已解锁）</span>
+      <span><svg><use href="#i-skull"/></svg> Boss 区域</span>
+    </div>
+    <p class="atlas-note">「银行」是随机特殊区域，不占 37 个卷轴条目；它只在变异图鉴的敌人出没地图中标注。</p>
+  </section>
+
+  <!-- ============ Boss 路线 ============ -->
+  <section class="section route-sec" id="routes">
+    <div class="sec-head">
+      <div>
+        <p class="sec-kicker">BOSS ROUTES</p>
+        <h2>Boss 路线</h2>
+      </div>
+      <p class="sec-note">点选一条路线，卷轴会展开它真正经过的区域。<br>共 10 条精选路线，完整连通关系见各区域详情。</p>
+    </div>
+
+    <div class="route-btns" id="routeBtns" role="group" aria-label="路线选择"></div>
+
+    <div class="route-info" id="routeInfo" hidden></div>
+
+    <div class="scroll-wrap route-wrap">
+      <button class="scroll-btn prev" id="rPrev" type="button" aria-label="向左滚动">‹</button>
+      <div class="scroll route-scroll" id="routeScroll" tabindex="0" aria-label="Boss 路线卷轴"></div>
+      <button class="scroll-btn next" id="rNext" type="button" aria-label="向右滚动">›</button>
+    </div>
+  </section>
+
+  <!-- ============ 变异图鉴 ============ -->
+  <section class="section mut-sec" id="mutations">
+    <div class="sec-head">
+      <div>
+        <p class="sec-kicker">MUTATION CODEX</p>
+        <h2>变异图鉴</h2>
+      </div>
+      <p class="sec-note">56 个变异 + 3 个已移除条目。<br>按颜色、获取方式筛选，或直接搜索。<br>敌人掉落的条目会标出其出没地图。</p>
+    </div>
+
+    <div class="mut-toolbar">
+      <div class="mut-tabs" id="mutTabs" role="group" aria-label="按颜色筛选"></div>
+      <div class="mut-searchbox">
+        <svg class="mut-search-ico" aria-hidden="true" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="10" y="10" width="5" height="2" fill="currentColor" transform="rotate(45 10 10)"/></svg>
+        <input id="mutSearch" type="search" placeholder="搜索变异、敌人或地点" aria-label="搜索变异" autocomplete="off">
+        <span class="mut-count" id="mutCount" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div class="mut-srcs" id="mutSrcs" role="group" aria-label="按获取方式筛选"></div>
+
+    <div class="mut-grid" id="mutGrid"></div>
+    <p class="mut-empty" id="mutEmpty" hidden>没有匹配的变异——换个关键词，或把筛选切回「全部」。</p>
+
+    <div class="mut-foot">
+      <span>数据来源：Dead Cells Wiki · Mutations</span>
+      <a href="https://deadcells.wiki.gg/wiki/Mutations" target="_blank" rel="noopener noreferrer">deadcells.wiki.gg/wiki/Mutations</a>
+    </div>
+  </section>
+
+  <!-- ============ Boss 图鉴 ============ -->
+  <section class="section bx-sec" id="bosses">
+    <div class="sec-head">
+      <div>
+        <p class="sec-kicker">BOSS CODEX</p>
+        <h2>Boss 图鉴</h2>
+      </div>
+      <p class="sec-note">12 个 Boss，含全部 DLC。<br>按来源、等级筛选，或搜索名称与掉落。<br>等级 = 出场区域的流程阶段（小数阶段向上取整为 Lv）。</p>
+    </div>
+
+    <div class="bx-toolbar">
+      <div class="mut-tabs" id="bossTabs" role="group" aria-label="按来源筛选"></div>
+      <div class="mut-searchbox">
+        <svg class="mut-search-ico" aria-hidden="true" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="10" y="10" width="5" height="2" fill="currentColor" transform="rotate(45 10 10)"/></svg>
+        <input id="bossSearch" type="search" placeholder="搜索 Boss、区域或掉落" aria-label="搜索 Boss" autocomplete="off">
+        <span class="mut-count" id="bossCount" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div class="mut-srcs" id="bossLevels" role="group" aria-label="按等级筛选"></div>
+
+    <div class="boss-grid" id="bossGrid"></div>
+    <p class="mut-empty" id="bossEmpty" hidden>没有匹配的 Boss——换个关键词，或把筛选切回「全部」。</p>
+
+    <div class="mut-foot">
+      <span>数据来源：Dead Cells Wiki · Bosses / 各 Boss 条目</span>
+      <a href="https://deadcells.wiki.gg/wiki/Bosses" target="_blank" rel="noopener noreferrer">deadcells.wiki.gg/wiki/Bosses</a>
+    </div>
+  </section>
+
+  <!-- ============ 怪物图鉴 ============ -->
+  <section class="section bx-sec" id="enemies">
+    <div class="sec-head">
+      <div>
+        <p class="sec-kicker">BESTIARY</p>
+        <h2>怪物图鉴</h2>
+      </div>
+      <p class="sec-note">69 种普通敌人与召唤物。<br>按类型、等级筛选，或搜索名称、区域与掉落。<br>等级 = 出没区域中最浅的流程阶段（小数阶段向上取整为 Lv）。</p>
+    </div>
+
+    <div class="bx-toolbar">
+      <div class="mut-tabs" id="mobTabs" role="group" aria-label="按类型筛选"></div>
+      <div class="mut-searchbox">
+        <svg class="mut-search-ico" aria-hidden="true" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="10" y="10" width="5" height="2" fill="currentColor" transform="rotate(45 10 10)"/></svg>
+        <input id="mobSearch" type="search" placeholder="搜索怪物、区域或掉落" aria-label="搜索怪物" autocomplete="off">
+        <span class="mut-count" id="mobCount" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div class="mut-srcs" id="mobLevels" role="group" aria-label="按等级筛选"></div>
+
+    <div class="beast-grid" id="mobGrid"></div>
+    <p class="mut-empty" id="mobEmpty" hidden>没有匹配的怪物——换个关键词，或把筛选切回「全部」。</p>
+
+    <div class="mut-foot">
+      <span>数据来源：Dead Cells Wiki · Enemies / 哔哩哔哩游戏 Wiki · 怪物</span>
+      <a href="https://deadcells.wiki.gg/wiki/Enemies" target="_blank" rel="noopener noreferrer">deadcells.wiki.gg/wiki/Enemies</a>
+    </div>
+  </section>
+
+
+  <!-- ============ 武器图鉴 ============ -->
+  <section class="section bx-sec" id="weapons">
+    <div class="sec-head">
+      <div>
+        <p class="sec-kicker">ARMORY</p>
+        <h2>武器图鉴</h2>
+      </div>
+      <p class="sec-note">200 件装备：近战 69 / 远程 42 / 盾牌 15 / 技能 66 / 护符 8。<br>含联动 14 件与《重返恶魔城》14 件；179 件有金色词条（专属 136 / 通用 41 / 多形态 2）。<br>推荐按装备机制分析，双色与无色装备分别列出不同主属性搭配；根据副手、技能与 Boss 场景调整。<br>切到「表格」可逐项查看金色词条、推荐变异、适用搭配与理由。</p>
+    </div>
+
+    <div class="bx-toolbar">
+      <div class="mut-tabs" id="wpnTabs" role="group" aria-label="按武器类型筛选"></div>
+      <div class="w-view" id="wpnView" role="group" aria-label="视图切换">
+        <button type="button" class="w-view-btn on" data-view="card" aria-pressed="true">卡片</button>
+        <button type="button" class="w-view-btn" data-view="table" aria-pressed="false">表格</button>
+      </div>
+      <div class="mut-searchbox">
+        <svg class="mut-search-ico" aria-hidden="true" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="10" y="10" width="5" height="2" fill="currentColor" transform="rotate(45 10 10)"/></svg>
+        <input id="wpnSearch" type="search" placeholder="搜索武器名称、描述或获取途径" aria-label="搜索武器" autocomplete="off">
+        <span class="mut-count" id="wpnCount" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div class="w-filter">
+      <span class="w-filter-k">金色</span>
+      <div class="mut-srcs" id="wpnGold" role="group" aria-label="按金色词条筛选"></div>
+    </div>
+    <div class="w-filter">
+      <span class="w-filter-k">来源</span>
+      <div class="mut-srcs" id="wpnOrigin" role="group" aria-label="按来源筛选"></div>
+    </div>
+    <div class="w-filter">
+      <span class="w-filter-k">属性</span>
+      <div class="mut-srcs" id="wpnColors" role="group" aria-label="按属性筛选"></div>
+    </div>
+    <div class="w-filter">
+      <span class="w-filter-k">稀有度</span>
+      <div class="mut-srcs" id="wpnRarity" role="group" aria-label="按稀有度筛选"></div>
+    </div>
+    <div class="w-filter">
+      <span class="w-filter-k">获取</span>
+      <div class="mut-srcs" id="wpnAcquire" role="group" aria-label="按获取方式筛选"></div>
+    </div>
+
+    <div class="wpn-grid" id="wpnGrid"></div>
+
+    <div class="w-table-wrap" id="wpnTable" hidden>
+      <p class="w-table-hint">左右滑动查看全部 7 列 · 点击任意一行查看详情</p>
+      <table class="w-table">
+        <thead>
+          <tr>
+            <th>武器</th><th>金色词条</th><th>推荐变异</th>
+            <th>适用搭配</th><th>推荐理由</th><th>场景替换</th><th>推荐依据</th>
+          </tr>
+        </thead>
+        <tbody id="wpnTbody"></tbody>
+      </table>
+    </div>
+    <p class="mut-empty" id="wpnEmpty" hidden>没有匹配的武器——换个关键词，或把筛选切回「全部」。</p>
+
+    <div class="mut-foot">
+      <span>数据来源：哔哩哔哩游戏 Wiki · 武器图鉴 / 盾牌图鉴</span>
+      <a href="https://wiki.biligame.com/deadcells/武器图鉴" target="_blank" rel="noopener noreferrer">wiki.biligame.com/deadcells/武器图鉴</a>
+    </div>
+  </section>
+
+  <!-- ============ 隐藏成就 ============ -->
+  <section class="section bx-sec ach-sec" id="achievements" aria-labelledby="achTitle">
+    <div class="sec-head">
+      <div>
+        <p class="sec-kicker">HIDDEN ACHIEVEMENTS</p>
+        <h2 id="achTitle">隐藏成就</h2>
+      </div>
+      <p class="sec-note">以什么方式通关、击败 Boss 或完成隐藏挑战，对应能拿到什么奖励。<br>收录主线通关、DLC 结局、Boss 首杀 / 里程碑、无伤挑战、Boss Rush、每日挑战、隐藏解锁与特殊通关成就。<br>按类别筛选或搜索名称、条件与奖励；点击奖励标签可跳转到对应图鉴条目。</p>
+    </div>
+
+    <div class="bx-toolbar">
+      <div class="mut-tabs" id="achTabs" role="group" aria-label="按成就类别筛选"></div>
+      <div class="mut-searchbox">
+        <svg class="mut-search-ico" aria-hidden="true" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="10" y="10" width="5" height="2" fill="currentColor" transform="rotate(45 10 10)"/></svg>
+        <input id="achSearch" type="search" placeholder="搜索成就、通关方式或奖励" aria-label="搜索隐藏成就" autocomplete="off">
+        <span class="mut-count" id="achCount" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div class="ach-grid" id="achGrid"></div>
+    <p class="mut-empty" id="achEmpty" hidden>没有匹配的隐藏成就——换个关键词，或把筛选切回「全部」。</p>
+
+    <div class="mut-foot">
+      <span>数据来源：Dead Cells Wiki · Achievements / Outfits / Boss Rush / Bosses</span>
+      <a href="https://deadcells.wiki.gg/wiki/Achievements" target="_blank" rel="noopener noreferrer">deadcells.wiki.gg/wiki/Achievements</a>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ 页脚 ============ -->
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-col">
+      <p class="foot-k">资料来源</p>
+      <ul id="srcList"></ul>
+    </div>
+    <div class="foot-col">
+      <p class="foot-k">关于</p>
+      <p class="foot-txt">
+        本页所有区域数据、卷轴数量、细胞门奖励、路线连通关系与变异条目，均依据公开 Wiki 条目整理；
+        页脚与各图鉴板块底部附有对应来源链接。
+      </p>
+      <p class="foot-txt dim">
+        《死亡细胞》由 Motion Twin 开发、Evil Empire 维护。区域横幅与 Boss 立绘取自公开 Wiki 图像库，
+        版权归原作者所有，本页仅作个人学习与非商业展示。
+      </p>
+    </div>
+  </div>
+  <div class="foot-bar">
+    <span>DEAD CELLS · BIOME ATLAS</span>
+    <span>DATA · v3.5 · 部分资料已核对</span>
+  </div>
+</footer>
+
+<!-- ============ 详情抽屉 ============ -->
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+  <div class="drawer-bg" id="drawerBg"></div>
+  <aside class="drawer-panel">
+    <button class="drawer-close" id="drawerClose" type="button" aria-label="关闭">✕</button>
+    <div class="drawer-scroll" id="drawerBody"></div>
+  </aside>
+</div>
+
+<script src="data.js"></script>
+<script src="mutation-review.js"></script>
+<script src="mutation-builds.js"></script>
+<script src="live-map.js"></script>
+<script src="app.js"></script>
+<script src="desktop-live.js"></script>
+</body>
+</html>
