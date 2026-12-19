@@ -69,6 +69,8 @@ $webFiles = @(
     'app.js',
     'library.js',
     'build-assistant.js',
+    'route-engine.js',
+    'route-planner.js',
     'pinyin.js',
     'data.js',
     'mutation-review.js',

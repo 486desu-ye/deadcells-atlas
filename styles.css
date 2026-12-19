@@ -2512,3 +2512,19 @@ body[data-bc="5"] .biome { box-shadow: 5px 5px 0 rgba(0, 0, 0, .55), 0 0 0 1px r
 @media(max-width:1020px){#kitGear {grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.kit-cards {grid-template-columns:1fr}.toolkit .sec-head {display:block}.toolkit .sec-note{text-align:left;margin-top:10px}}
 @media(max-width:540px){#kitGear {grid-template-columns:1fr}.kit-slot{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px}.kit-slot label{display:grid;grid-template-columns:1fr}.kit-slot select{width:100%}.kit-slot label + label{margin:0}}
+
+.plan-fields, .plan-path {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(202px,100%),1fr));gap:10px}
+.plan-fields label {display:grid;grid-template-columns:minmax(0,1fr);font-size:12px}
+.plan-fields select {width:100%;font-size:14px}
+#planOptions {padding:12px;border:1px solid var(--line-2);background:var(--bg-1)}
+#planOptions summary {cursor:pointer;color:var(--amber)}
+#planOptions fieldset {border:1px solid var(--line);margin:14px 0 0;display:flex;gap:12px;flex-wrap:wrap;padding:14px;min-width:0}
+#planOptions legend {color:var(--bone);padding:0 6px}
+#planner > p {font-size:12px;line-height:1.7}
+.plan-path {list-style:none;padding:0;counter-reset:area}
+.plan-path li {background:var(--panel);border:1px solid var(--line-2);padding:12px;counter-increment:area}
+.plan-path li::before {content:counter(area,decimal-leading-zero);color:var(--amber);font:13px var(--font-mono);margin-right:8px}
+.plan-path button {padding:6px; max-width:calc(100% - 30px)}
+.plan-path small {display:block;margin-top:6px}
+.plan-total {font-weight:bold;color:var(--amber-hot)}
+@media(max-width:600px){.plan-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.plan-fields label:last-child{grid-column:1/-1}}

@@ -1491,7 +1491,7 @@
     search.addEventListener('input', () => { state.mutQ = search.value; renderMuts(); });
     document.addEventListener('keydown', (e) => {
       if (!drawer.hidden) return;
-      const typing = !!(e.target && e.target.matches && e.target.matches('input, textarea'));
+      const typing = !!(e.target && e.target.matches && e.target.matches('input, textarea, select'));
       if (e.key === '/' && !typing) {
         e.preventDefault(); library.search();
       }
@@ -1516,7 +1516,7 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') { if (!drawer.hidden) closeDrawer(); return; }
       if (!drawer.hidden) return;
-      if (e.target && e.target.matches && e.target.matches('input, textarea')) return;
+      if (e.target && e.target.matches && e.target.matches('input, textarea, select')) return;
       if (/^[0-5]$/.test(e.key)) { setBC(Number(e.key)); }
     });
 

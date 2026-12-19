@@ -20,12 +20,15 @@ const path = require('node:path');
     assert.deepEqual(errors,[]);
     assert.equal(await page.isVisible('#liveContent'),true);
     assert.equal(await page.evaluate(()=>window.DCWeb.getBC()),4);
+    await page.check('#planLive');
+    assert.equal(await page.locator('#planResult li').first().getAttribute('data-area'),'sanctuary');
     await page.check('#kitLive');
     assert.match(await page.innerText('#kitReport'),/血之刃/);
     for (const savePath of ['A','B']) {
       await page.evaluate(savePath=>window.emit({type:'save-state',state:null,meta:{savePath,error:'busy'}}),savePath);
       assert.equal(await page.isVisible('#liveContent'),savePath==='A', 'fallback for '+savePath);
     }
+    assert.match(await page.innerText('#planResult'),/没有可定位/);
     assert.doesNotMatch(await page.innerText('#kitReport'),/血之刃/);
     await page.evaluate(()=>window.emit({type:'host-settings',miniMode:true}));
     assert.equal(await page.isVisible('#library'),false);

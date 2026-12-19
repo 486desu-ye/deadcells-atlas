@@ -4,13 +4,15 @@
 
 适用游戏版本：**v3.5 +《重返恶魔城》** · 非官方、非商业玩家工具
 
-[**在线网页版（点开即用）**](https://486desu-ye.github.io/deadcells-atlas/) · [**下载桌面版 v1.3.0（Windows x64）**](https://github.com/486desu-ye/deadcells-atlas/releases/download/v1.3.0/DeadCellsAtlasDesktop-win-x64.zip) · [更新说明](https://github.com/486desu-ye/deadcells-atlas/releases/tag/v1.3.0) · [下载离线网页源码](https://github.com/486desu-ye/deadcells-atlas/archive/refs/heads/main.zip)
+[**在线网页版（点开即用）**](https://486desu-ye.github.io/deadcells-atlas/) · [**下载桌面版 v1.4.0（Windows x64）**](https://github.com/486desu-ye/deadcells-atlas/releases/download/v1.4.0/DeadCellsAtlasDesktop-win-x64.zip) · [更新说明](https://github.com/486desu-ye/deadcells-atlas/releases/tag/v1.4.0) · [下载离线网页源码](https://github.com/486desu-ye/deadcells-atlas/archive/refs/heads/main.zip)
 
 ![死亡细胞 · 地图志网页版首页](docs/screenshots/atlas-home.png)
 
 > 网页版已上线，也可以下载源码离线使用：完整解压后双击 `index.html` 即可。Windows 桌面版还提供「只读存档实时面板」。
 
 ## 更新记录
+
+- v1.4.0 新增动态路线规划。可选起点、目标 Boss、必经区域、掉落来源、符文、DLC 与绕行区域，按卷轴、力量或最短路线排序。桌面版可从当前区域续算。
 
 - v1.3.0 配装助手支持两把武器、两个技能、增伤条件和清图 / Boss / 求稳三种场景。可保存一套手动方案，桌面版可同步存档。建议采用图鉴规则，不计算实际 DPS。
 
@@ -58,7 +60,7 @@
 
 ### 桌面版（Windows 10/11 x64）
 
-1. [下载 `DeadCellsAtlasDesktop-win-x64.zip`](https://github.com/486desu-ye/deadcells-atlas/releases/download/v1.3.0/DeadCellsAtlasDesktop-win-x64.zip)。
+1. [下载 `DeadCellsAtlasDesktop-win-x64.zip`](https://github.com/486desu-ye/deadcells-atlas/releases/download/v1.4.0/DeadCellsAtlasDesktop-win-x64.zip)。
 2. **完整解压**后双击 `DeadCellsAtlasDesktop.exe`。
 3. 若未自动识别存档，点击面板底部「选择存档」，选择 `user_0.dat`。Steam 云存档通常在 `Steam\userdata\<数字 ID>\588650\remote\user_0.dat`。
 4. 需要系统已安装 Microsoft Edge WebView2 Runtime（Windows 11 通常自带）。
@@ -94,3 +96,7 @@ powershell -ExecutionPolicy Bypass -File desktop\build.ps1 -SkipMap -SkipParserB
   - `desktop/parser/hxbit` 来自 [N3rdL0rd/alivecells](https://github.com/N3rdL0rd/alivecells)，采用 **MIT** 许可，完整文本见 [desktop/parser/hxbit/LICENSE](desktop/parser/hxbit/LICENSE)。
   - 其余组件（.NET 6、WebView2、PyInstaller）说明见 [desktop/THIRD_PARTY_NOTICES.txt](desktop/THIRD_PARTY_NOTICES.txt)。
 - **游戏素材与数据版权**：`assets/` 中的生物群系图片、Boss/怪物/变异/武器图标以及 `data.js`、`desktop/data/*.json` 中的游戏名称与设定资料版权归 **Motion Twin / Evil Empire** 所有，仅用于非商业学习与玩家资料参考，严禁用于任何商业用途。
+
+### 路线测试
+
+运行 `node tests/routes.cjs` 检查路线连通、难度门、DLC 和卷轴计数。规划基于当前图鉴，未自动读取背包钥匙、符文或 DLC。路线中的首通条件需自行核对，敌人分布和蓝图掉落不保证。

@@ -115,6 +115,7 @@
         <a href="#buildAssistant">配装</a>
         <a href="#atlas">卷轴</a>
         <a href="#routes">路线</a>
+        <a href="#dynamic">规划</a>
         <a href="#mutations">变异</a>
         <a href="#bosses">Boss</a>
         <a href="#enemies">怪物</a>
@@ -336,6 +337,36 @@
       <div class="scroll route-scroll" id="routeScroll" tabindex="0" aria-label="Boss 路线卷轴"></div>
       <button class="scroll-btn next" id="rNext" type="button" aria-label="向右滚动">›</button>
     </div>
+  </section>
+
+  <section class="section toolkit" id="dynamic" aria-labelledby="plannerTitle">
+    <div class="sec-head">
+      <div><p class="sec-kicker">ROUTE PLANNER</p><h2 id="plannerTitle">动态路线规划</h2></div>
+      <p class="sec-note">按图鉴出入口推算，每 4 枚碎片折算 1 张卷轴。<br>不含随机奖励、已有碎片和额外宝箱。掉落与敌人出现均有条件。</p>
+    </div>
+    <form id="planner">
+      <div class="plan-fields">
+        <label>起点<select id="planStart"></select></label>
+        <label>目标 Boss<select id="planGoal"></select></label>
+        <label>优先考虑<select id="planPriority"><option value="scrolls">卷轴总量</option><option value="power">力量卷轴</option><option value="short">最少区域</option></select></label>
+        <label>必经区域<select id="planVia"><option value="">不限</option></select></label>
+        <label>蓝图 / 掉落来源<select id="planDrop"><option value="">不限</option></select></label>
+      </div>
+      <div class="kit-toolbar">
+        <label id="planLiveLabel" hidden><input id="planLive" type="checkbox">从存档当前区域续算（不计起点）</label>
+        <label><input type="checkbox" id="skipStart">不计起点收益</label>
+        <label><input type="checkbox" id="usedCastle">本局已进入早期城堡</label>
+        <button type="button" id="planReset">重置条件</button>
+      </div>
+      <details id="planOptions">
+        <summary>可用 DLC、已获符文与绕行区域</summary>
+        <fieldset id="planDlc"><legend>已拥有的 DLC</legend></fieldset>
+        <fieldset id="planRunes"><legend>已获得的符文</legend></fieldset>
+        <fieldset id="planAvoid"><legend>不想经过的区域</legend></fieldset>
+      </details>
+      <p>默认已拥有全部 DLC 和符文。钥匙与剧情进度请按路段提示自行核对。按图鉴统计固定卷轴，不区分双色是否命中主属性。</p>
+      <div id="planResult" class="kit-report" aria-live="polite"></div>
+    </form>
   </section>
 
   <!-- ============ 变异图鉴 ============ -->
@@ -569,6 +600,8 @@
 <script src="library.js"></script>
 <script src="app.js"></script>
 <script src="build-assistant.js"></script>
+<script src="route-engine.js"></script>
+<script src="route-planner.js"></script>
 <script src="desktop-live.js"></script>
 </body>
 </html>
