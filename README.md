@@ -4,11 +4,16 @@
 
 适用游戏版本：**v3.5 +《重返恶魔城》** · 非官方、非商业玩家工具
 
-[**在线网页版（点开即用）**](https://486desu-ye.github.io/deadcells-atlas/) · [**下载桌面版 v1.0.0（Windows x64，74.5 MB）**](https://github.com/486desu-ye/deadcells-atlas/releases/download/v1.0.0/DeadCellsAtlasDesktop-win-x64.zip) · [更新说明](https://github.com/486desu-ye/deadcells-atlas/releases/tag/v1.0.0) · [下载离线网页源码](https://github.com/486desu-ye/deadcells-atlas/archive/refs/heads/main.zip)
+[**在线网页版（点开即用）**](https://486desu-ye.github.io/deadcells-atlas/) · [**下载桌面版 v1.0.1（Windows x64，76.8 MB）**](https://github.com/486desu-ye/deadcells-atlas/releases/download/v1.0.1/DeadCellsAtlasDesktop-win-x64.zip) · [更新说明](https://github.com/486desu-ye/deadcells-atlas/releases/tag/v1.0.1) · [下载离线网页源码](https://github.com/486desu-ye/deadcells-atlas/archive/refs/heads/main.zip)
 
 ![死亡细胞 · 地图志网页版首页](docs/screenshots/atlas-home.png)
 
 > 网页版已上线，也可以下载源码离线使用：完整解压后双击 `index.html` 即可。Windows 桌面版还提供「只读存档实时面板」。
+
+## 更新记录
+
+- v1.0.1 修复切换存档时旧结果覆盖、无存档时重复扫描和构建复用旧解析器。
+- 运行桌面回归测试可执行 `dotnet run --project tests/monitor`，测试只使用临时模拟存档。
 
 ## 游玩时，它替你省掉切屏查资料
 
@@ -44,7 +49,7 @@
 
 ### 桌面版（Windows 10/11 x64）
 
-1. [下载 `DeadCellsAtlasDesktop-win-x64.zip`](https://github.com/486desu-ye/deadcells-atlas/releases/download/v1.0.0/DeadCellsAtlasDesktop-win-x64.zip)（约 74.5 MB）。
+1. [下载 `DeadCellsAtlasDesktop-win-x64.zip`](https://github.com/486desu-ye/deadcells-atlas/releases/download/v1.0.1/DeadCellsAtlasDesktop-win-x64.zip)（约 76.8 MB）。
 2. **完整解压**后双击 `DeadCellsAtlasDesktop.exe`。
 3. 若未自动识别存档，点击面板底部「选择存档」，选择 `user_0.dat`。Steam 云存档通常在 `Steam\userdata\<数字 ID>\588650\remote\user_0.dat`。
 4. 需要系统已安装 Microsoft Edge WebView2 Runtime（Windows 11 通常自带）。
@@ -59,13 +64,13 @@
 
 ## 从源码构建桌面端
 
-运行前需准备 **.NET 6 SDK**、**Node.js**（可选：若需重新编译 `save_reader.exe`，另需 Python 3.10+ 与 `pyinstaller`）：
+运行前需准备 **.NET 6 SDK**、**Node.js**（默认重新编译 `save_reader.exe`，另需 Python 3.10+ 与 `pyinstaller`）：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File desktop\build.ps1
 ```
 
-若仅更新网页文件，可跳过解析器与 C# 宿主编译：
+默认构建会重新打包解析器。已有完整构建产物且仅更新网页文件时，可跳过解析器与 C# 宿主编译：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File desktop\build.ps1 -SkipMap -SkipParserBuild -SkipApp

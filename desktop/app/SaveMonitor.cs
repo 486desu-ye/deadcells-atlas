@@ -28,6 +28,14 @@ public sealed class SaveMonitor
     private DateTime _nextGameCheckUtc = DateTime.MinValue;
     private bool _gameRunning;
     private int _consecutiveErrors;
+    private CancellationTokenSource? _inFlight;
+    private long _revision;
+
+    private void InvalidatePendingRead()
+    {
+        _revision++;
+        _inFlight?.Cancel();
+    }
 
     public SaveMonitor(string parserPath, string? customSavePath = null)
     {
@@ -44,6 +52,7 @@ public sealed class SaveMonitor
         var normalized = NormalizePath(path);
         if (string.Equals(_customSavePath, normalized, StringComparison.OrdinalIgnoreCase)) return;
 
+        InvalidatePendingRead();
         _customSavePath = normalized;
         _activeSavePath = normalized;
         ClearParsedState();
@@ -54,6 +63,7 @@ public sealed class SaveMonitor
 
     public void RequestRefresh()
     {
+        InvalidatePendingRead();
         _needsParse = true;
         _nextDiscoveryUtc = DateTime.MinValue;
         _nextRetryUtc = DateTime.MinValue;
@@ -61,6 +71,26 @@ public sealed class SaveMonitor
     }
 
     public async Task<MonitorSnapshot> TickAsync(CancellationToken cancellationToken)
+    {
+        // The WinForms timer serializes ticks. A user action may interrupt any await.
+        var revision = _revision;
+        using var pending = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        _inFlight = pending;
+        try
+        {
+            return await ReadCurrentAsync(revision, pending.Token);
+        }
+        catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested && revision != _revision)
+        {
+            return CurrentSnapshot();
+        }
+        finally
+        {
+            _inFlight = null;
+        }
+    }
+
+    private async Task<MonitorSnapshot> ReadCurrentAsync(long revision, CancellationToken cancellationToken)
     {
         UpdateGameRunning();
         var now = DateTime.UtcNow;
@@ -85,12 +115,11 @@ public sealed class SaveMonitor
                 ClearParsedState();
             }
         }
-        else if (_activeSavePath is null
-                 || !File.Exists(_activeSavePath)
-                 || now >= _nextDiscoveryUtc)
+        else if (now >= _nextDiscoveryUtc || (_activeSavePath is not null && !File.Exists(_activeSavePath)))
         {
-            var candidates = SaveLocator.FindCandidates();
             _nextDiscoveryUtc = now.AddSeconds(5);
+            var candidates = await Task.Run(SaveLocator.FindCandidates, cancellationToken);
+            if (revision != _revision) return CurrentSnapshot();
             var newest = candidates.Count > 0 ? candidates[0] : null;
             if (newest is null)
             {
@@ -165,7 +194,9 @@ public sealed class SaveMonitor
 
             // Game saves can be briefly half-written. Give the writer a moment
             // before starting the parser process (which has its own retries).
+            var readPath = _activeSavePath;
             await Task.Delay(120, cancellationToken);
+            if (revision != _revision) return CurrentSnapshot();
 
             DateTime parseMtime;
             try
@@ -186,7 +217,7 @@ public sealed class SaveMonitor
             ParserResult result;
             try
             {
-                result = await RunParserAsync(_activeSavePath, cancellationToken);
+                result = await RunParserAsync(readPath, cancellationToken);
             }
             catch (OperationCanceledException)
             {
@@ -197,6 +228,7 @@ public sealed class SaveMonitor
                 result = new ParserResult(false, null, $"启动存档解析器失败：{ex.Message}");
             }
 
+            if (revision != _revision) return CurrentSnapshot();
             if (result.Success)
             {
                 _stateJson = result.Json;

@@ -166,7 +166,12 @@ public sealed class MainForm : Form
             MonitorSnapshot snapshot;
             try
             {
-                snapshot = await _monitor.TickAsync(token);
+                do
+                {
+                    forceSend |= _forceSend;
+                    _forceSend = false;
+                    snapshot = await _monitor.TickAsync(token);
+                } while (_forceSend && !_closed && !IsDisposed);
             }
             catch (OperationCanceledException)
             {

@@ -22,7 +22,7 @@ if (-not $SkipMap) {
     if ($LASTEXITCODE -ne 0) { throw "live-map.js generation failed (exit code $LASTEXITCODE)." }
 }
 
-if (-not $SkipParserBuild -and -not (Test-Path -LiteralPath $parserExe)) {
+if (-not $SkipParserBuild) {
     & (Join-Path $here 'parser\build-parser.ps1') -Python $Python -WorkRoot $ParserWorkRoot
     if ($LASTEXITCODE -ne 0) { throw 'Save parser build failed.' }
 }

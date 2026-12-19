@@ -103,7 +103,7 @@ powershell -ExecutionPolicy Bypass -File desktop\parser\build-parser.ps1 -Python
 
 ### 4. 发布桌面端
 
-需要 .NET 6 SDK、Node.js：
+需要 .NET 6 SDK、Node.js、Python 3.10+ 和 PyInstaller。
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File desktop\build.ps1
@@ -114,7 +114,7 @@ powershell -ExecutionPolicy Bypass -File desktop\build.ps1
 脚本会：
 
 1. 重新生成 `live-map.js`；
-2. 找不到 `save_reader.exe` 时构建解析器；
+2. 默认用 Python 3.10+ 和 PyInstaller 重建解析器，仅显式指定 `-SkipParserBuild` 时复用已有文件；
 3. `dotnet publish` 桌面宿主；
 4. 把网页文件、`assets` 和解析器复制到 `desktop\dist`。
 

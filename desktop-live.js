@@ -643,6 +643,14 @@
     }
     if (message.type !== 'save-state') return;
 
+    // A temporary read failure may reuse only the same save's last good state.
+    if (envelope && message.meta && Object.prototype.hasOwnProperty.call(message.meta, 'savePath')
+        && envelope.meta?.savePath !== message.meta.savePath) {
+      lastGood = null;
+      displayed = null;
+      currentBiomeId = null;
+      envelope = null;
+    }
     if (Object.prototype.hasOwnProperty.call(message, 'state')) {
       envelope = message;
     } else if (envelope) {
