@@ -4,17 +4,29 @@
 
 适用游戏版本：**v3.5 +《重返恶魔城》** · 非官方、非商业玩家工具
 
-[**在线网页版（点开即用）**](https://486desu-ye.github.io/deadcells-atlas/) · [**下载桌面版 v1.4.0（Windows x64）**](https://github.com/486desu-ye/deadcells-atlas/releases/download/v1.4.0/DeadCellsAtlasDesktop-win-x64.zip) · [更新说明](https://github.com/486desu-ye/deadcells-atlas/releases/tag/v1.4.0) · [下载离线网页源码](https://github.com/486desu-ye/deadcells-atlas/archive/refs/heads/main.zip)
+[**在线网页版（点开即用）**](https://486desu-ye.github.io/deadcells-atlas/) · [**下载桌面版 v1.6.0（Windows x64）**](https://github.com/486desu-ye/deadcells-atlas/releases/download/v1.6.0/DeadCellsAtlasDesktop-win-x64.zip) · [更新说明](https://github.com/486desu-ye/deadcells-atlas/releases/tag/v1.6.0) · [下载离线网页源码](https://github.com/486desu-ye/deadcells-atlas/archive/refs/heads/main.zip)
 
 ![死亡细胞 · 地图志网页版首页](docs/screenshots/atlas-home.png)
 
 > 网页版已上线，也可以下载源码离线使用：完整解压后双击 `index.html` 即可。Windows 桌面版还提供「只读存档实时面板」。
 
+## 使用新功能
+
+- **配装助手 2.0** 选择主副武器和技能，查看流派、状态来源、场景条件与变异候选。选择 A / B / C 后保存或读取，勾选对比可将当前组合与该位置的方案放在同一场景下对照。旧版手动方案保留在 A。
+- **动态路线规划** 选择目标和限制后，点击卡片切换路线。路线图合并相同前缀，支持点击区域查看详情。收藏路线保存路径、难度和筛选项，读取时切换到手动起点。收藏和配装只保存在当前浏览器或桌面应用内。
+- **数据边界** 配装按本地图鉴核对触发条件。实际伤害、状态持续时间、当前抗性和未映射词条不参与计算。特定奖励需满足难度和击杀进度，未自动核实是否已领取。
+
 ## 更新记录
+
+- v1.6.0 路线图合并共同路段，默认对照最多 3 条不同路线。点击区域查看详情，收藏可恢复难度与筛选条件。此版本合并 1.4.1 修复和 1.5.0 配装助手，前两者为本地迭代。
+
+- v1.5.0 配装助手 2.0 支持流派识别、暴击与增伤条件核对、缺失状态来源建议和方案对照。手动方案保存在本机，可与当前存档对比。
+
+- v1.4.1 修正装备触发条件、限定难度奖励、存档起点同步、路线选择重置、难度重复写入和控件禁用状态。
 
 - v1.4.0 新增动态路线规划。可选起点、目标 Boss、必经区域、掉落来源、符文、DLC 与绕行区域，按卷轴、力量或最短路线排序。桌面版可从当前区域续算。
 
-- v1.3.0 配装助手支持两把武器、两个技能、增伤条件和清图 / Boss / 求稳三种场景。可保存一套手动方案，桌面版可同步存档。建议采用图鉴规则，不计算实际 DPS。
+- v1.3.0 配装助手支持两把武器、两个技能、增伤条件和清图 / Boss / 求稳三种场景。该版可保存一套手动方案，桌面版可同步存档。建议采用图鉴规则，不计算实际 DPS。
 
 - v1.2.0 桌面小窗可跟随游戏、切走隐藏、锁定位置和调整透明度、字号与显示项。Ctrl + Alt + F8 切换显示，Ctrl + Alt + F9 切换鼠标穿透。双击托盘图标恢复交互。
 
@@ -60,7 +72,7 @@
 
 ### 桌面版（Windows 10/11 x64）
 
-1. [下载 `DeadCellsAtlasDesktop-win-x64.zip`](https://github.com/486desu-ye/deadcells-atlas/releases/download/v1.4.0/DeadCellsAtlasDesktop-win-x64.zip)。
+1. [下载 `DeadCellsAtlasDesktop-win-x64.zip`](https://github.com/486desu-ye/deadcells-atlas/releases/download/v1.6.0/DeadCellsAtlasDesktop-win-x64.zip)。
 2. **完整解压**后双击 `DeadCellsAtlasDesktop.exe`。
 3. 若未自动识别存档，点击面板底部「选择存档」，选择 `user_0.dat`。Steam 云存档通常在 `Steam\userdata\<数字 ID>\588650\remote\user_0.dat`。
 4. 需要系统已安装 Microsoft Edge WebView2 Runtime（Windows 11 通常自带）。
@@ -99,4 +111,4 @@ powershell -ExecutionPolicy Bypass -File desktop\build.ps1 -SkipMap -SkipParserB
 
 ### 路线测试
 
-运行 `node tests/routes.cjs` 检查路线连通、难度门、DLC 和卷轴计数。规划基于当前图鉴，未自动读取背包钥匙、符文或 DLC。路线中的首通条件需自行核对，敌人分布和蓝图掉落不保证。
+运行 `node tests/mechanics.cjs` 核对配装机制，运行 `node tests/routes.cjs` 检查路线连通、难度门、DLC 和卷轴计数。规划基于当前图鉴，未自动读取背包钥匙、符文或 DLC。路线中的首通条件需自行核对，敌人分布和蓝图掉落不保证。

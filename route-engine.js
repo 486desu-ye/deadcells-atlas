@@ -84,5 +84,35 @@
       priority==='power' ? b.power-a.power || byScroll(a,b) : byScroll(a,b));
     return found;
   }
-  global.AtlasRoutes = {plan,edges};
+  // Choose a few paths without enumerating every pair of routes.
+  // Ties use the current sort order, so the first path always matches the user's priority.
+  function atlasChoices(routes, priority) {
+    const choices=[];
+    const take=(label,rank)=>{
+      let best=-Infinity, index=-1;
+      routes.forEach((route,i)=>{
+        if(choices.some(x=>x.index===i))return;
+        const value=rank(route);
+        if(value>best){best=value;index=i;}
+      });
+      if(index>=0)choices.push({label,index,route:routes[index]});
+    };
+    if(!routes.length)return choices;
+    const labels={scrolls:'卷轴优先',short:'最少区域',power:'力量优先'};
+    take(labels[priority],()=>1);
+    const other=priority==='short'?'scrolls':'short';
+    const measure=other==='short'?r=>-r.steps.length:r=>r.scrolls;
+    if(routes.some(r=>measure(r)>measure(routes[0])))take(labels[other],measure);
+    while(choices.length<3 && choices.length<routes.length) {
+      const visited=choices.map(c=>new Set(c.route.steps.map(x=>x.b.id)));
+      take(choices.length===1?'分支备选':'不同路径',r=>{
+        const diff=Math.min(...visited.map(ids=>r.steps.filter(x=>!ids.has(x.b.id)).length));
+        const gap=priority==='short'?r.steps.length-routes[0].steps.length:
+          priority==='power'?routes[0].power-r.power:routes[0].scrolls-r.scrolls;
+        return 2*diff-3*gap;
+      });
+    }
+    return choices;
+  }
+  global.AtlasRoutes = {plan,edges,choices:atlasChoices};
 })(typeof window === 'undefined' ? module.exports : window);

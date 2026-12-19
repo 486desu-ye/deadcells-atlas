@@ -30,6 +30,7 @@
   let displayed = null;
   let currentBiomeId = null;
   let booted = false;
+  let restoringBc = false;
   let appliedHostBc = false;
 
   const esc = (value) => String(value == null ? '' : value).replace(/[&<>"']/g, (ch) => ({
@@ -557,7 +558,6 @@
     if (state && state.ok === true && typeof state.bossCells === 'number' && state.bossCells >= 0 && state.bossCells <= 5) {
       if (window.DCWeb && typeof window.DCWeb.setBC === 'function' && getBc() !== state.bossCells) {
         window.DCWeb.setBC(state.bossCells);
-        onBcChange(false);
       }
     }
 
@@ -623,7 +623,9 @@
     }
     const miniBtn = $('#liveMiniMode');
     if (typeof message.miniMode === 'boolean') {
+      const wasMini=document.documentElement.classList.contains('mini-mode');
       document.documentElement.classList.toggle('mini-mode', message.miniMode);
+      if (wasMini!==message.miniMode) document.dispatchEvent(new CustomEvent('dc:mode'));
       if (miniBtn) {
         miniBtn.setAttribute('aria-pressed', message.miniMode ? 'true' : 'false');
         miniBtn.textContent = message.miniMode ? '完整模式' : '小窗模式';
@@ -651,8 +653,8 @@
     if (!appliedHostBc && typeof message.bossCells === 'number' && message.bossCells >= 0 && message.bossCells <= 5) {
       appliedHostBc = true;
       if (window.DCWeb && typeof window.DCWeb.setBC === 'function' && getBc() !== message.bossCells) {
-        window.DCWeb.setBC(message.bossCells);
-        onBcChange(true);
+        restoringBc = true;
+        try { window.DCWeb.setBC(message.bossCells); } finally { restoringBc = false; }
       }
     }
   }
@@ -729,8 +731,7 @@
         if (!Number.isFinite(level)) return;
         if (window.DCWeb && typeof window.DCWeb.setBC === 'function') {
           window.DCWeb.setBC(level);
-          // setBC() returns early when the value is unchanged, so sync here too.
-          onBcChange();
+
         }
       });
     }
@@ -758,7 +759,7 @@
       });
     }
 
-    document.addEventListener('dc:bcchange', () => onBcChange(false));
+    document.addEventListener('dc:bcchange', () => onBcChange(restoringBc));
   }
 
   function boot() {

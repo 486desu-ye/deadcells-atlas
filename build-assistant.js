@@ -5,7 +5,7 @@
   if (!D) return;
   const slots = ['主武器','副武器','技能一','技能二'];
   const labels = ['暴虐','战术','生存'];
-  const effects = ['流血','中毒','燃烧','冻结','定身','击晕','减速'];
+  const effects = ['流血','中毒','燃烧','冻结','定身','击晕','减速','油'];
   const weapons = new Map(D.weapons.map(w => [w.id,w]));
   const mutations = new Map(D.mutations.filter(m => m.color !== 'removed').map(m => [m.id,m]));
   const $ = id => document.getElementById(id);
@@ -31,16 +31,14 @@
     button.onclick = () => mutation ? window.DCWeb.openMutation(item.id) : window.DCWeb.openWeapon(item.id);
     return button;
   }
-  function sourceEffects(w) {
-    // Avoid treating "对流血目标暴击" as proof the weapon inflicts bleeding.
-    const clauses = (w.desc || '').split(/[。；，、]/);
-    return effects.filter(effect => clauses.some(s => {
-      const i = s.indexOf(effect);
-      if (i < 0 || /免疫|不再|不会|无法/.test(s)) return false;
-      return /造成|施加|使|附带|触发|令|叠加|引发|引燃/.test(s.slice(0,i)) ||
-        (i === 0 && !/敌人会|状态下|目标|暴击/.test(s));
-    }));
-  }
+  const models = window.KitMechanics;
+  const banks = [savedKey, savedKey+'.b', savedKey+'.c'].map(key => {
+    try {
+      const entry=JSON.parse(localStorage.getItem(key));
+      return Array.isArray(entry?.gear) && entry.gear.some(id=>weapons.has(id)) ? entry : null;
+    } catch {return null;}
+  });
+  const currentBank=()=>banks[Number($('kitSlot').value)];
   function analyze(entries, color, scene) {
     const ranks = new Map(), notes = [], risks = [];
     const active = entries.filter(e => e.w);
@@ -57,7 +55,7 @@
       if (!r.source.has(name)) { r.points += points; r.source.add(name); }
       ranks.set(id,r);
     }
-    const sources = active.map(e => ({name:e.w.zh, effects:sourceEffects(e.w), slot:e.slot}));
+    const report=models.inspect(active,scene);
     for (const e of active) {
       const w = e.w;
       const compatible = e.colorless || !color || w.colors.includes(color) || w.colors.includes('无色');
@@ -68,18 +66,9 @@
       const swap = w.swap?.[scene];
       if (swap) add(swap.id, e.slot===0?11:6, w.zh+' · 场景替换',swap.note);
       if (!compatible) risks.push(w.zh+' 与主属性不同色，请确认是否为无色或传奇。');
-      const triggers = effects.filter(k => w.desc?.split(/[。；，]/).some(s => s.includes(k) && /暴击|额外伤害|伤害提高/.test(s)));
-      if (e.condition) triggers.push(e.condition);
-      for (const effect of new Set(triggers)) {
-        const others = sources.filter(s => s.slot !== e.slot && s.effects.includes(effect));
-        if (others.length) notes.push(others.map(s=>s.name).join('、')+' 提供'+effect+'，可配合'+w.zh+'的触发条件。');
-        else if (sourceEffects(w).includes(effect)) notes.push(w.zh+' 自身可提供'+effect+'。');
-        else risks.push(w.zh+' 需要'+effect+'，未从装备描述确认稳定来源，请检查技能和词条。');
-        if (effect === '流血' && melee) add('open-wounds',8,'流血联动','近战命中可补充流血来源。');
-      }
     }
-    const shared = effects.filter(k=>sources.filter(s=>s.effects.includes(k)).length>1);
-    if (shared.length) notes.push('多件装备可提供'+shared.join('、')+'，便于保持状态覆盖。');
+    if (melee && report.checks.some(c=>c.needs.includes('流血') && (!c.matched.length || c.matched.includes('流血'))))
+      add('open-wounds',8,'流血联动','近战命中可补充流血来源。');
     if (shield && melee) notes.push('近战与盾牌组合，可在贴身输出时穿插招架。');
     if (scene === 'boss') risks.push('Boss 战减少对击杀触发的依赖，控制效果请按目标抗性判断。');
     if (scene === 'tank' || (!shield && window.DCWeb.getBC() >= 4)) {
@@ -88,11 +77,54 @@
     if (!shield && active.length && !active.some(e=>/护盾|无敌|招架/.test(e.w.desc))) risks.push('未识别到格挡或无敌手段，注意翻滚和走位。');
     if (active[0]?.w.build?.affix) notes.push('可留意的词条 · '+active[0].w.build.affix);
     const top = [...ranks.values()].sort((a,b)=>b.points-a.points).slice(0,3);
-    return {top,notes,risks};
+    return {top,notes,risks,report};
+  }
+  function showChecks(out,report,entries) {
+    const checks=element('div','','checks');
+    for(const c of report.checks) {
+      const row=element('div','','check-row');
+      row.dataset.state=c.status;
+      row.append(element('strong',c.status),element('b',c.name+' · '+c.kind+' / '+c.requires),element('span',c.detail));
+      if (c.status==='缺来源') {
+        const fixes=[...models.provides].filter(([id,list])=>weapons.has(id) &&
+          !entries.some(e=>e.w?.id===id) && list.some(k=>c.needs.includes(k)));
+        const suggestions=element('span','可考虑 ');
+        fixes.sort(([a],[b])=>Number(weapons.get(b).type==='技能')-Number(weapons.get(a).type==='技能'));
+        for (const [id] of fixes.slice(0,3)) suggestions.append(link(weapons.get(id)));
+        if (fixes.length) row.append(suggestions);
+      }
+      checks.append(row);
+    }
+    if (!report.checks.length) checks.append(element('p','暂无可核对的暴击或增伤条件。可在装备下方选择增伤词条。'));
+    out.append(checks);
+  }
+  function compare(out,entries,current,color,scene) {
+    const saved=currentBank();
+    if (!$('kitCompare').checked || !saved) return;
+    const other=saved.gear.map((id,slot)=>({slot,w:weapons.get(id),condition:saved.conditions?.[slot]}));
+    const altColor=saved.color || other.find(e=>e.w)?.w.colors.find(c=>labels.includes(c)) || '';
+    const alt=analyze(other,altColor,scene);
+    const block=element('div','','kit-compare');
+    for (const [name,set,info,stat] of [['当前',entries,current,color],[$('kitSlot').selectedOptions[0].text,other,alt,altColor]]) {
+      const col=element('div','');
+      col.append(element('b',name+' · '+(stat||'无色')+' · '+info.report.style));
+      for(const [slot,label] of slots.entries()){
+        const id=set.find(e=>e.slot===slot)?.w;
+        const same=entries.find(e=>e.slot===slot)?.w?.id===other[slot]?.w?.id;
+        col.append(element('p',label+' · '+(id?.zh||'—'),same?'':'kit-diff'));
+      }
+      col.append(element('p','变异 · '+(info.top.map(x=>x.m.zh).join(' / ')||'暂无')),
+        element('p','缺少来源 · '+(info.report.checks.filter(c=>c.status==='缺来源').map(c=>c.requires).join('、')||'无')));
+      block.append(col);
+    }
+    out.append(element('small','同一难度和场景下对照，金色标出不同的装备。'),block);
   }
   function render() {
+    if(document.documentElement.classList.contains('mini-mode'))return;
     const fromSave = $('kitLive').checked;
-    $('kitSave').disabled = fromSave;
+    $('kitRestore').disabled=!currentBank();
+    $('kitCompare').disabled=!currentBank();
+    $('kitSave').disabled = fromSave || !gear.some(g=>g.value);
     $('kitGear').hidden = fromSave;
     $('kitColor').parentElement.hidden = fromSave;
     gear.concat(conditions,[$('kitColor')]).forEach(el=>el.disabled=fromSave);
@@ -105,11 +137,14 @@
     if(!main){out.append(element('p',fromSave?'当前装备未映射到图鉴。':'选择主武器开始分析，或试用下方示例。'));return;}
     const color = (fromSave ? live.color : $('kitColor').value) || main.colors.find(c=>labels.includes(c)) || '';
     const scene = $('kitScene').value;
-    const {top,notes,risks} = analyze(entries,color,scene);
+    const current = analyze(entries,color,scene);
+    const {top,notes,risks,report} = current;
     const head = element('div','', 'kit-summary');
-    head.append(element('b',(color || '无色')+' · '+$('kitScene').selectedOptions[0].text+' · '+window.DCWeb.getBC()+' BC'));
+    head.append(element('b',report.style+' · '+(color || '无色')+' · '+$('kitScene').selectedOptions[0].text+' · '+window.DCWeb.getBC()+' BC'));
     for (const entry of entries) if (entry.w) head.append(link(entry.w));
     out.append(head);
+    compare(out,entries,current,color,scene);
+    showChecks(out,report,entries);
     const grid = element('div','','kit-cards');
     for (const r of top) {
       const card = element('article','');
@@ -135,6 +170,7 @@
     });
     $('kitColor').value=labels.includes(saved.color)?saved.color:'';
     $('kitScene').value=['tank','boss'].includes(saved.scene)?saved.scene:'regular';
+    $('kitStatus').textContent='';
     $('kitLive').checked=false;
     render();
   }
@@ -146,20 +182,20 @@
       conditions.push(select('增伤条件',[['','无 / 未知'],...effects.map(x=>[x,x])],group));
       $('kitGear').append(group);
     });
-    let saved;
-    try { saved=JSON.parse(localStorage.getItem(savedKey)); } catch {}
-    restore(saved || {});
-    $('kitRestore').disabled=!saved;
-    $('kitRestore').onclick=()=>{if(saved)restore(saved);};
+    restore(currentBank() || {});
+    $('kitRestore').onclick=()=>{if(currentBank())restore(currentBank());};
     $('kitSave').onclick=()=>{
-      saved={gear:gear.map(x=>x.value),conditions:conditions.map(x=>x.value),color:$('kitColor').value,scene:$('kitScene').value};
-      $('kitRestore').disabled=false;
-      try {localStorage.setItem(savedKey,JSON.stringify(saved));$('kitStatus').textContent='已保存手动方案';}
+      const i=Number($('kitSlot').value);
+      const saved={gear:gear.map(x=>x.value),conditions:conditions.map(x=>x.value),color:$('kitColor').value,scene:$('kitScene').value};
+      banks[i]=saved;
+      try {localStorage.setItem([savedKey,savedKey+'.b',savedKey+'.c'][i],JSON.stringify(saved));$('kitStatus').textContent='已保存到'+$('kitSlot').selectedOptions[0].text;}
       catch {$('kitStatus').textContent='本次打开期间可用';}
+      render();
     };
     $('kitDemo').onclick=()=>restore({gear:['血之刃','放血'].map(n=>D.weapons.find(w=>w.zh===n).id),conditions:['流血']});
     $('kitClear').onclick=()=>restore({});
     root.onchange=()=>{ $('kitStatus').textContent='';render(); };
+    document.addEventListener('dc:mode',render);
     document.addEventListener('dc:bcchange',render);
     document.addEventListener('dc:loadout',event=>{
       live=event.detail;

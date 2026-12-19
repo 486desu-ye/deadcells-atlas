@@ -68,6 +68,7 @@ $webFiles = @(
     'desktop-live.css',
     'app.js',
     'library.js',
+    'mechanics.js',
     'build-assistant.js',
     'route-engine.js',
     'route-planner.js',

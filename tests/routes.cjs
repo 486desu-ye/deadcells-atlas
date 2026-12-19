@@ -22,6 +22,13 @@ assert(!runs({goal:'masters-keep',early:true}).some(r=>path(r).includes('dracula
 assert(!runs({goal:'crown',dlcs:[]}).length);
 assert(!runs({via:'toxic-sewers',missing:['藤蔓符文']}).length);
 assert(!runs({via:'clock-tower',avoid:['clock-tower']}).length);
+for(const bc of [0,1,2,3,4,5])for(const priority of ['short','power','scrolls']){
+  const pool=runs({bc,priority});
+  const picks=window.AtlasRoutes.choices(pool,priority);
+  assert.equal(picks[0].route,pool[0]);
+  assert.equal(new Set(picks.map(c=>path(c.route).join())).size,3);
+  assert.equal(window.AtlasRoutes.choices(pool.slice(0,1),priority).length,1);
+}
 const short = runs({start:'guardians-haven',priority:'short',skipStart:true})[0];
 assert.deepEqual(path(short),['guardians-haven','throne']);
 assert.equal(short.power,2);

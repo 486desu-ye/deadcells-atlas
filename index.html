@@ -247,8 +247,8 @@
 
   <section class="section toolkit" id="buildAssistant" aria-labelledby="kitTitle">
     <div class="sec-head">
-      <div><p class="sec-kicker">LOADOUT</p><h2 id="kitTitle">配装助手</h2></div>
-      <p class="sec-note">基于图鉴推荐与触发条件排序，最多列出 3 个候选。<br>增伤条件由你指定，未识别的词条不参与计算。</p>
+      <div><p class="sec-kicker">LOADOUT</p><h2 id="kitTitle">配装助手 2.0</h2></div>
+      <p class="sec-note">基于图鉴推荐与触发条件排序，最多列出 3 个候选。<br>有来源表示装备能施加该状态，不保证持续覆盖。未识别词条不计分。</p>
     </div>
     <div class="kit-toolbar">
       <label>主属性<select id="kitColor"><option value="">跟随首件装备</option><option>暴虐</option><option>战术</option><option>生存</option></select></label>
@@ -257,8 +257,10 @@
     </div>
     <div id="kitGear"></div>
     <div class="kit-toolbar">
-      <button id="kitDemo">试用流血组合</button><button id="kitSave">保存手动方案</button>
+      <button id="kitDemo">试用流血组合</button><select id="kitSlot" aria-label="方案位置"><option value="0">方案 A</option><option value="1">方案 B</option><option value="2">方案 C</option></select>
+      <button id="kitSave">保存手动方案</button>
       <button id="kitRestore">读取方案</button><button id="kitClear">重置</button>
+      <label><input type="checkbox" id="kitCompare">与所选方案对比</label>
       <span id="kitStatus" role="status"></span>
     </div>
     <div id="kitReport" class="kit-report" aria-live="polite"></div>
@@ -365,6 +367,10 @@
         <fieldset id="planAvoid"><legend>不想经过的区域</legend></fieldset>
       </details>
       <p>默认已拥有全部 DLC 和符文。钥匙与剧情进度请按路段提示自行核对。按图鉴统计固定卷轴，不区分双色是否命中主属性。</p>
+      <details id="planShelf"><summary>收藏路线 · <span id="savedCount">0</span></summary>
+        <div id="savedPlans"></div>
+      </details>
+      <span id="planNotice" role="status"></span>
       <div id="planResult" class="kit-report" aria-live="polite"></div>
     </form>
   </section>
@@ -599,6 +605,7 @@
 <script src="pinyin.js"></script>
 <script src="library.js"></script>
 <script src="app.js"></script>
+<script src="mechanics.js"></script>
 <script src="build-assistant.js"></script>
 <script src="route-engine.js"></script>
 <script src="route-planner.js"></script>

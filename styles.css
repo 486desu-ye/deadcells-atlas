@@ -2528,3 +2528,44 @@ body[data-bc="5"] .biome { box-shadow: 5px 5px 0 rgba(0, 0, 0, .55), 0 0 0 1px r
 .plan-path small {display:block;margin-top:6px}
 .plan-total {font-weight:bold;color:var(--amber-hot)}
 @media(max-width:600px){.plan-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.plan-fields label:last-child{grid-column:1/-1}}
+
+.checks {margin:12px 0}
+.check-row {display:grid;grid-template-columns:7em minmax(12em,1fr) 2fr;gap:6px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:13px}
+.check-row strong {color:var(--amber-hot)}
+.check-row[data-state="有来源"] strong {color:#98d7a4}
+.check-row[data-state="缺来源"] strong {color:#ff9c89}
+.check-row span + span {grid-column:3}
+.check-row .kit-link {padding:3px 6px;margin:3px}
+.kit-compare {display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.kit-compare > div {padding:12px;background:var(--panel);font-size:13px}
+.kit-diff {color:var(--amber-hot)}
+@media(max-width:760px){.check-row{grid-template-columns:5.5em 1fr}.check-row span,.check-row span + span{grid-column:1/-1}.kit-compare > div{padding:7px;font-size:12px}}
+
+/* Route comparison and saved paths */
+#planShelf {margin:14px 0;border-block:1px solid var(--line-2);padding:10px 0}
+#planShelf summary {cursor:pointer;color:var(--amber-hot)}
+.saved-row {display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;margin:10px 0}
+.choice-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:8px;margin-top:12px}
+.toolkit .route-choice {display:grid;grid-template-columns:1fr auto;text-align:left;gap:4px}
+.route-choice strong {color:var(--amber-hot);font-size:16px}
+.route-choice small {text-align:right;align-self:center}
+.route-key {font-size:12px;margin:12px 0 6px}
+.route-tree {background:#100f14;padding:12px;border:1px solid var(--line-2)}
+.branch-line {display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.tree-forks {margin-left:12px;padding-left:14px;border-left:1px solid #655442}
+.tree-forks>.branch {position:relative;margin-top:10px}
+.tree-forks>.branch::before {content:'';position:absolute;top:18px;left:-14px;width:14px;border-top:1px solid #655442}
+.toolkit .branch-select {padding:8px}
+.toolkit .route-stop {display:flex;flex-direction:column;align-items:center;width:86px;padding:4px;gap:3px;font-size:12px}
+.chosen>.branch-line>.route-stop,.plan-path .current-step {border-color:var(--amber);color:var(--amber-hot)}
+.route-stop img {width:100%;height:34px;object-fit:cover;image-rendering:pixelated}
+.route-stop.here {outline:2px solid var(--amber-hot)}
+.route-stop.boss-stop small,.boss-title {color:#ff8e81}
+@media(max-width:650px){
+  .saved-row {grid-template-columns:1fr auto}
+  .saved-row small {grid-row:2;grid-column:1/-1}
+  .route-stop img {display:none}
+  .toolkit .route-stop {width:auto}
+  .route-tree {padding:6px}
+  .tree-forks {margin-left:3px}
+}
