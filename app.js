@@ -342,9 +342,7 @@
     const list = MUTS.filter(m => {
       if (state.mutColor !== 'all' && m.color !== state.mutColor) return false;
       if (state.mutSrc !== 'all' && m.acqType !== state.mutSrc) return false;
-      if (!q) return true;
-      return [m.zh, m.en, m.short, m.desc, m.acq, m.dropWhere,
-        m.drop && m.drop.enemyZh, m.drop && m.drop.enemy].join(' ').toLowerCase().includes(q);
+      return !q || library.matches(m, q);
     });
 
     $('#mutGrid').innerHTML = list.map(mutCard).join('');
@@ -449,7 +447,7 @@
           <a class="dr-src" href="https://deadcells.wiki.gg/wiki/Mutations" target="_blank" rel="noopener noreferrer">https://deadcells.wiki.gg/wiki/Mutations</a>
         </div>
       </div>`;
-    showPanel();
+    showPanel(m);
   }
 
 
@@ -520,9 +518,7 @@
     const list = BOSSES.filter(b => {
       if (state.bossDlc !== 'all' && b.dlc !== state.bossDlc) return false;
       if (state.bossLv !== 'all' && lvKey(b.level) !== state.bossLv) return false;
-      if (!q) return true;
-      return [b.zh, b.en, b.biomeZh, b.desc, b.attrs.join(' '), b.drops.join(' ')]
-        .join(' ').toLowerCase().includes(q);
+      return !q || library.matches(b, q);
     });
     $('#bossGrid').innerHTML = list.map(bossCard).join('');
     $('#bossEmpty').hidden = list.length > 0;
@@ -574,9 +570,7 @@
     const list = MOBS.filter(m => {
       if (state.mobType !== 'all' && m.type !== state.mobType) return false;
       if (state.mobLv !== 'all' && lvKey(m.level) !== state.mobLv) return false;
-      if (!q) return true;
-      return [m.zh, m.looks, m.tips, m.desc, m.zones.join(' '), m.anywhere || '',
-        m.drops.map(d => d.n).join(' ')].join(' ').toLowerCase().includes(q);
+      return !q || library.matches(m, q);
     });
     $('#mobGrid').innerHTML = list.map(mobCard).join('');
     $('#mobEmpty').hidden = list.length > 0;
@@ -636,7 +630,7 @@
           <a class="dr-src" href="${b.wiki}" target="_blank" rel="noopener noreferrer">${b.wiki}</a>
         </div>
       </div>`;
-    showPanel();
+    showPanel(b);
   }
 
   function openEnemy(id) {
@@ -692,7 +686,7 @@
           ${m.wiki ? `<a class="dr-src" href="${m.wiki}" target="_blank" rel="noopener noreferrer">${decodeURI(m.wiki)}</a>` : '<p>—</p>'}
         </div>
       </div>`;
-    showPanel();
+    showPanel(m);
   }
 
 
@@ -850,6 +844,16 @@
     </tr>`;
   }
 
+  let weaponResults = [], shown = 0;
+  function moreWeapons() {
+    const page = weaponResults.slice(shown, shown + 40);
+    $('#wpnGrid').insertAdjacentHTML('beforeend', page.map(wpnCard).join(''));
+    shown += page.length;
+    const more = $('#wpnMore');
+    more.hidden = shown >= weaponResults.length;
+    more.textContent = `加载更多装备（已显示 ${shown} / ${weaponResults.length}）`;
+  }
+
   function renderWpns() {
     const q = state.wpnQ.trim().toLowerCase();
     const list = WPNS.filter(w => {
@@ -864,18 +868,17 @@
       if (state.wpnColor !== 'all' && w.colorKey !== state.wpnColor) return false;
       if (state.wpnRarity !== 'all' && w.rarity !== state.wpnRarity) return false;
       if (state.wpnAcq !== 'all' && w.acquireKey !== state.wpnAcq) return false;
-      if (!q) return true;
-      return [w.zh, w.en || '', w.desc, w.source, w.acquire, w.rarity, w.type,
-        w.colors.join(' '), w.collab ? w.collab.gameZh + ' ' + w.collab.game : '',
-        w.legendary ? w.legendary.affixZh + ' ' + w.legendary.affix : '',
-        w.swap ? [w.swap.boss && w.swap.boss.zh, w.swap.tank && w.swap.tank.zh].join(' ') : '',
-        wMutSets(w).flatMap(s => s.picks.map(m => m.zh)).join(' ')]
-        .join(' ').toLowerCase().includes(q);
+      return !q || library.matches(w, q);
     });
+    $('#wpnGrid').replaceChildren();
+    $('#wpnTbody').replaceChildren();
+    $('#wpnMore').hidden = true;
+    weaponResults = list;
+    shown = 0;
     if (state.wpnView === 'table') {
       $('#wpnTbody').innerHTML = list.map(wpnRow).join('');
     } else {
-      $('#wpnGrid').innerHTML = list.map(wpnCard).join('');
+      moreWeapons();
     }
     $('#wpnGrid').hidden = state.wpnView === 'table';
     $('#wpnTable').hidden = state.wpnView !== 'table';
@@ -1034,7 +1037,7 @@
           <a class="dr-src" href="${source.url}" target="_blank" rel="noopener noreferrer">${source.url}</a>
         </div>
       </div>`;
-    showPanel();
+    showPanel(w);
   }
 
   /* ============================================================
@@ -1118,10 +1121,11 @@
         </div>
       </div>`;
 
-    showPanel();
+    showPanel(b);
   }
 
-  function showPanel() {
+  function showPanel(item) {
+    library.visit(item);
     if (drawerTimer) { clearTimeout(drawerTimer); drawerTimer = null; }
     const active = document.activeElement;
     if (active && !drawer.contains(active)) lastFocus = active;
@@ -1143,6 +1147,10 @@
       drawer.hidden = true;
       drawerTimer = null;
       pageRegions.forEach(el => { el.inert = false; });
+      if (lastFocus?.dataset.entry && !document.contains(lastFocus)) {
+        const id = lastFocus.dataset.entry;
+        lastFocus = $$('#shelfResults button').find(b => b.dataset.entry === id) || $('#atlasSearch');
+      }
       if (lastFocus && document.contains(lastFocus)) {
         lastFocus.focus({ preventScroll: true });
       }
@@ -1258,7 +1266,7 @@
     ].join('');
     return `<article class="ach-card${a.spoiler ? ' is-spoiler' : ''}">
       <div class="ach-top">${tags}</div>
-      <h3 class="ach-name">${a.name}</h3>
+      <h3 class="ach-name"><button class="ach-open" data-ach-open="${a.id}">${a.name}</button></h3>
       ${a.en ? `<p class="ach-en">${a.en}</p>` : ''}
       <div class="ach-row">
         <span class="ach-k">达成方式</span>
@@ -1279,10 +1287,7 @@
     const q = state.achQ.trim().toLowerCase();
     const list = ACHS.filter(a => {
       if (state.achCat !== 'all' && a.category !== state.achCat) return false;
-      if (!q) return true;
-      return [a.name, a.en || '', a.category, a.condition, a.reward, a.note || '',
-        (a.refs || []).map(r => r.label).join(' ')]
-        .join(' ').toLowerCase().includes(q);
+      return !q || library.matches(a, q);
     });
     $('#achGrid').innerHTML = list.map(achCard).join('');
     $('#achEmpty').hidden = list.length > 0;
@@ -1295,6 +1300,7 @@
   function setBC(level) {
     if (level === state.bc) return;
     state.bc = level;
+    if (!document.documentElement.classList.contains("desktop-shell")) library.save({bc:level});
     document.body.dataset.bc = String(level);
 
     const bc = bcData(level);
@@ -1323,6 +1329,7 @@
 
   function setRoute(id) {
     state.route = (state.route === id) ? null : id;
+    library.save({route:state.route});
     renderRouteButtons();
     renderRoute();
     if (state.route) {
@@ -1375,6 +1382,7 @@
       const b = e.target.closest('.w-view-btn');
       if (!b) return;
       state.wpnView = b.dataset.view;
+      library.save({view:state.wpnView});
       $$('#wpnView .w-view-btn').forEach(x => {
         const on = x === b;
         x.classList.toggle('on', on);
@@ -1407,8 +1415,15 @@
       const t = e.target.closest('.mut-src');
       if (t) { state.wpnAcq = t.dataset.wacq; renderWpnFilters(); renderWpns(); }
     });
+    $('#wpnMore').addEventListener('click', moreWeapons);
     const wpnSearch = $('#wpnSearch');
-    wpnSearch.addEventListener('input', () => { state.wpnQ = wpnSearch.value; renderWpns(); });
+    function filterWeapons(event) {
+      if (event.isComposing || state.wpnQ === wpnSearch.value) return;
+      state.wpnQ = wpnSearch.value;
+      renderWpns();
+    }
+    wpnSearch.addEventListener('input', filterWeapons);
+    wpnSearch.addEventListener('compositionend', filterWeapons);
 
     $('#bossTabs').addEventListener('click', (e) => {
       const t = e.target.closest('.mut-tab');
@@ -1439,6 +1454,8 @@
     const achSearch = $('#achSearch');
     achSearch.addEventListener('input', () => { state.achQ = achSearch.value; renderAchs(); });
     $('#achGrid').addEventListener('click', (e) => {
+      const title = e.target.closest('[data-ach-open]');
+      if (title) { openAchievement(title.dataset.achOpen); return; }
       const b = e.target.closest('[data-ach-ref]');
       if (!b) return;
       const type = b.dataset.achRef, id = b.dataset.achId;
@@ -1450,6 +1467,12 @@
 
     // 抽屉内跳转到区域档案
     drawerBody.addEventListener('click', (e) => {
+      const ref = e.target.closest('[data-ach-ref]');
+      if (ref) {
+        const actions = {weapon:openWeapon, mutation:openMutation, boss:openBoss, biome:openBiome};
+        actions[ref.dataset.achRef]?.(ref.dataset.achId);
+        return;
+      }
       const mj = e.target.closest('[data-mutjump]');
       if (mj) { openMutation(mj.dataset.mutjump); return; }
       const z = e.target.closest('[data-jump]');
@@ -1470,7 +1493,7 @@
       if (!drawer.hidden) return;
       const typing = !!(e.target && e.target.matches && e.target.matches('input, textarea'));
       if (e.key === '/' && !typing) {
-        e.preventDefault(); search.focus();
+        e.preventDefault(); library.search();
       }
     });
 
@@ -1484,6 +1507,7 @@
 
     $('#btnReset').addEventListener('click', () => {
       state.route = null;
+      library.save({route:null});
       renderRouteButtons();
       renderRoute();
       $('#scroll').scrollTo({ left: 0, behavior: 'smooth' });
@@ -1503,28 +1527,104 @@
   /* ============================================================
      初始化
      ============================================================ */
+  let library;
+  function openAchievement(id) {
+    const a = ACHS.find(x => x.id === id);
+    if (!a) return;
+    drawerBody.innerHTML = '<div class="dr-head"><h3 id="drawerTitle">隐藏成就</h3></div>' +
+      '<div class="dr-body">' + achCard(a) + '</div>';
+    const title = drawerBody.querySelector('.ach-name');
+    title.textContent = a.name;
+    showPanel(a);
+  }
+
+  function searchFields(type, item) {
+    switch (type) {
+      case 'biomes': return [item.note, item.dlc, item.kind];
+      case 'mutations': {
+        const m = item;
+        return [m.zh, m.en, m.short, m.desc, m.acq, m.dropWhere,
+          m.drop && m.drop.enemyZh, m.drop && m.drop.enemy];
+      }
+      case 'bosses': {
+        const b = item;
+        return [b.zh, b.en, b.biomeZh, b.desc, b.attrs.join(' '), b.drops.join(' ')];
+      }
+      case 'enemies': {
+        const m = item;
+        return [m.zh, m.looks, m.tips, m.desc, m.zones.join(' '), m.anywhere || '',
+          m.drops.map(d => d.n).join(' ')];
+      }
+      case 'weapons': {
+        const w = item;
+        return [w.zh, w.en || '', w.desc, w.source, w.acquire, w.rarity, w.type,
+          w.colors.join(' '), w.collab ? w.collab.gameZh + ' ' + w.collab.game : '',
+          w.legendary ? w.legendary.affixZh + ' ' + w.legendary.affix : '',
+          w.swap ? [w.swap.boss && w.swap.boss.zh, w.swap.tank && w.swap.tank.zh].join(' ') : '',
+          wMutSets(w).flatMap(s => s.picks.map(m => m.zh)).join(' ')];
+      }
+      case 'achievements': {
+        const a = item;
+        return [a.name, a.en || '', a.category, a.condition, a.reward, a.note || '',
+          (a.refs || []).map(r => r.label).join(' ')];
+      }
+      default: return [];
+    }
+  }
+
   function init() {
     // 页脚来源
     $('#srcList').innerHTML = D.meta.sources.map(s =>
       `<li><a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.name}</a></li>`).join('');
 
+    library = createAtlasLibrary(D, {
+      biomes:openBiome, enemies:openEnemy, bosses:openBoss,
+      weapons:openWeapon, mutations:openMutation, achievements:openAchievement
+    }, searchFields);
+    state.route = library.prefs.route;
+    state.wpnView = library.prefs.view;
+    $$('#wpnView button').forEach(b => {
+      const active = b.dataset.view === state.wpnView;
+      b.classList.toggle('on', active);
+      b.setAttribute('aria-pressed', String(active));
+    });
     buildPips();
     bind();
-    setBC(0);
-    renderMutTabs();
-    renderMutSrcs();
-    renderMuts();
-    renderBossTabs();
-    renderBossLevels();
-    renderBosses();
-    renderMobTabs();
-    renderMobLevels();
-    renderMobs();
-    renderWpnTabs();
-    renderWpnFilters();
-    renderWpns();
-    renderAchTabs();
-    renderAchs();
+    setBC(document.documentElement.classList.contains('desktop-shell') ? 0 : library.prefs.bc);
+    const sections = {
+      mutations: [renderMutTabs, renderMutSrcs, renderMuts],
+      bosses: [renderBossTabs, renderBossLevels, renderBosses],
+      enemies: [renderMobTabs, renderMobLevels, renderMobs],
+      weapons: [renderWpnTabs, renderWpnFilters, renderWpns],
+      achievements: [renderAchTabs, renderAchs]
+    };
+    const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) load(e.target); });
+    }, {rootMargin:'500px 0px'}) : null;
+    function load(section) {
+      const tasks = sections[section.id];
+      if (!tasks) return;
+      delete sections[section.id];
+      observer?.unobserve(section);
+      tasks.forEach(run => run());
+    }
+    // Freeze the height above an anchor before the browser starts smooth scrolling.
+    const order = Object.keys(sections);
+    function prepareAnchor(id) {
+      for (const name of order) {
+        load(document.getElementById(name));
+        if (name === id) break;
+      }
+    }
+    for (const id of order) {
+      const section = document.getElementById(id);
+      if (observer) observer.observe(section);
+      else load(section);
+      section.addEventListener('focusin', () => load(section), {once:true});
+      const link = document.querySelector('.hudnav a[href="#' + id + '"]');
+      link.addEventListener('click', () => prepareAnchor(id));
+      if (location.hash === '#' + id) prepareAnchor(id);
+    }
 
     window.DCWeb = Object.freeze({
       openWeapon,

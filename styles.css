@@ -2452,3 +2452,35 @@ body[data-bc="5"] .biome { box-shadow: 5px 5px 0 rgba(0, 0, 0, .55), 0 0 0 1px r
 @media (max-width: 820px) {
   .ach-grid { grid-template-columns: 1fr; }
 }
+
+/* v1.1 offline library */
+.section.library { padding-top: 28px; }
+.shelf-tools, #shelfTabs, .shelf-search { display:flex; align-items:center; gap:8px; }
+.shelf-tools { flex-wrap:wrap; gap:12px; padding:12px; border:1px solid var(--line); border-left:3px solid var(--amber); background:var(--bg-1); }
+.library button, #drawerPin, #wpnMore {
+  background:var(--panel); border:1px solid var(--line-2); color:var(--bone-2);
+  padding:9px 13px; cursor:pointer; font: 13px var(--font-ui);
+}
+.library button:hover, .library [aria-pressed=true], #drawerPin:hover, #drawerPin[aria-pressed=true], #wpnMore:hover {
+  color:var(--amber-hot); border-color:var(--amber); background:#282015;
+}
+.shelf-search { flex:1 1 300px; background:var(--bg-0); border:1px solid var(--line-2); padding:0 12px; min-width:0; }
+.shelf-search:focus-within { border-color:var(--amber); }
+.shelf-search input { background:none; font:14px var(--font-ui); color:var(--bone); border:0; outline:none; width:100%; min-width:0; height:38px; }
+.shelf-search kbd { color:var(--amber); border:1px solid var(--line-2); padding:1px 6px; }
+#shelfStatus, #libraryNotice { color:var(--bone-2); font-size:13px; }
+#shelfStatus:empty { display:none; }
+#shelfResults:not(:empty) { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr)); gap:6px; margin-top:10px; }
+#shelfResults button { text-align:left; color:var(--bone); min-height:42px; }
+#shelfResults small { color:var(--amber); margin-right:10px; }
+#wpnMore, #shelfMore { display:block; margin:18px auto; min-width:200px; }
+#drawerPin { align-self:flex-start; margin:12px 16px; height:34px; padding:0 12px; }
+.drawer-scroll { min-height:0; flex:1; }
+.ach-open { font:inherit; text-align:left; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
+.ach-open:hover { color:var(--amber-hot); text-decoration:underline; }
+@media(max-width:600px){
+  #shelfTabs { width:100%; gap:4px; }
+  #shelfTabs button {flex:1; padding:10px 2px; }
+  .shelf-search kbd { display:none; }
+  .shelf-search input { font-size:13px; }
+}

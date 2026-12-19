@@ -4,7 +4,7 @@
 
 适用游戏版本：**v3.5 +《重返恶魔城》** · 非官方、非商业玩家工具
 
-[**在线网页版（点开即用）**](https://486desu-ye.github.io/deadcells-atlas/) · [**下载桌面版 v1.0.1（Windows x64，76.8 MB）**](https://github.com/486desu-ye/deadcells-atlas/releases/download/v1.0.1/DeadCellsAtlasDesktop-win-x64.zip) · [更新说明](https://github.com/486desu-ye/deadcells-atlas/releases/tag/v1.0.1) · [下载离线网页源码](https://github.com/486desu-ye/deadcells-atlas/archive/refs/heads/main.zip)
+[**在线网页版（点开即用）**](https://486desu-ye.github.io/deadcells-atlas/) · [**下载桌面版 v1.1.0（Windows x64，76.8 MB）**](https://github.com/486desu-ye/deadcells-atlas/releases/download/v1.1.0/DeadCellsAtlasDesktop-win-x64.zip) · [更新说明](https://github.com/486desu-ye/deadcells-atlas/releases/tag/v1.1.0) · [下载离线网页源码](https://github.com/486desu-ye/deadcells-atlas/archive/refs/heads/main.zip)
 
 ![死亡细胞 · 地图志网页版首页](docs/screenshots/atlas-home.png)
 
@@ -12,8 +12,13 @@
 
 ## 更新记录
 
+- v1.1.0 新增全图鉴检索、收藏与最近浏览。按 `/` 搜索中文、英文、拼音、首字母或常用别名，回车打开首条结果。例子包括「王手」「ccgd」「流血」。详情面板可收藏，成就点击名称打开详情。
+- 最近浏览保留 30 项，可单独清空。收藏、路线、装备视图及网页版难度由当前浏览器本地保存。桌面难度以宿主与存档为准。离线网页移动路径、更换浏览器或清除站点数据可能影响记录。
+- 装备卡片每批 40 件，表格显示所有匹配项。其余图鉴靠近可视区域时加载。拼音索引已内置，更新名称后可用安装了 pypinyin 0.55 的 Python 运行 `tools/build-pinyin.py`。
 - v1.0.1 修复切换存档时旧结果覆盖、无存档时重复扫描和构建复用旧解析器。
 - 运行桌面回归测试可执行 `dotnet run --project tests/monitor`，测试只使用临时模拟存档。
+
+- 安装 Playwright 与 Edge 后运行 `node tests/web.cjs` 和 `node tests/desktop-web.cjs`。可追加 `desktop/dist/www` 测试打包页面。
 
 ## 游玩时，它替你省掉切屏查资料
 
@@ -49,7 +54,7 @@
 
 ### 桌面版（Windows 10/11 x64）
 
-1. [下载 `DeadCellsAtlasDesktop-win-x64.zip`](https://github.com/486desu-ye/deadcells-atlas/releases/download/v1.0.1/DeadCellsAtlasDesktop-win-x64.zip)（约 76.8 MB）。
+1. [下载 `DeadCellsAtlasDesktop-win-x64.zip`](https://github.com/486desu-ye/deadcells-atlas/releases/download/v1.1.0/DeadCellsAtlasDesktop-win-x64.zip)（约 76.8 MB）。
 2. **完整解压**后双击 `DeadCellsAtlasDesktop.exe`。
 3. 若未自动识别存档，点击面板底部「选择存档」，选择 `user_0.dat`。Steam 云存档通常在 `Steam\userdata\<数字 ID>\588650\remote\user_0.dat`。
 4. 需要系统已安装 Microsoft Edge WebView2 Runtime（Windows 11 通常自带）。

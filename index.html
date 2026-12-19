@@ -111,6 +111,7 @@
       <span class="tag-mult" id="tagMult">细胞 ×1</span>
       <nav class="hudnav" aria-label="页面导航">
         <a href="#live" id="navLive" hidden>实时</a>
+        <a href="#library">检索</a>
         <a href="#atlas">卷轴</a>
         <a href="#routes">路线</a>
         <a href="#mutations">变异</a>
@@ -207,6 +208,25 @@
   </section>
 
   <!-- ============ 难度修正 ============ -->
+  <section class="section library" id="library" aria-label="图鉴检索与收藏">
+    <div class="shelf-tools">
+      <div id="shelfTabs" role="group" aria-label="检索范围">
+        <button data-mode="search">全图鉴</button>
+        <button data-mode="favorites">收藏 <span id="favoriteTotal"></span></button>
+        <button data-mode="history">最近浏览</button>
+      </div>
+      <label class="shelf-search">
+        <input type="search" id="atlasSearch" placeholder="名称、拼音首字母、别名或效果" aria-label="检索图鉴" autocomplete="off">
+        <kbd>/</kbd>
+      </label>
+      <span id="shelfStatus" role="status"></span>
+      <button id="clearRecent" hidden>清空记录</button>
+    </div>
+    <div id="shelfResults"></div>
+    <button id="shelfMore" hidden>显示更多结果</button>
+    <p id="libraryNotice" hidden>浏览器存储不可用，收藏和记录可能只在本次打开时有效。</p>
+  </section>
+
   <section class="section mods-sec" id="mods">
     <div class="sec-head">
       <div>
@@ -431,6 +451,7 @@
         <tbody id="wpnTbody"></tbody>
       </table>
     </div>
+    <button id="wpnMore" hidden></button>
     <p class="mut-empty" id="wpnEmpty" hidden>没有匹配的武器——换个关键词，或把筛选切回「全部」。</p>
 
     <div class="mut-foot">
@@ -498,6 +519,7 @@
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
   <div class="drawer-bg" id="drawerBg"></div>
   <aside class="drawer-panel">
+    <button id="drawerPin" type="button">☆ 收藏</button>
     <button class="drawer-close" id="drawerClose" type="button" aria-label="关闭">✕</button>
     <div class="drawer-scroll" id="drawerBody"></div>
   </aside>
@@ -507,6 +529,8 @@
 <script src="mutation-review.js"></script>
 <script src="mutation-builds.js"></script>
 <script src="live-map.js"></script>
+<script src="pinyin.js"></script>
+<script src="library.js"></script>
 <script src="app.js"></script>
 <script src="desktop-live.js"></script>
 </body>
