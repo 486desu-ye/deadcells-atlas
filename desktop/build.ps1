@@ -68,6 +68,7 @@ $webFiles = @(
     'desktop-live.css',
     'app.js',
     'library.js',
+    'build-assistant.js',
     'pinyin.js',
     'data.js',
     'mutation-review.js',

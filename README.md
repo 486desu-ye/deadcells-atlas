@@ -4,13 +4,15 @@
 
 适用游戏版本：**v3.5 +《重返恶魔城》** · 非官方、非商业玩家工具
 
-[**在线网页版（点开即用）**](https://486desu-ye.github.io/deadcells-atlas/) · [**下载桌面版 v1.2.0（Windows x64）**](https://github.com/486desu-ye/deadcells-atlas/releases/download/v1.2.0/DeadCellsAtlasDesktop-win-x64.zip) · [更新说明](https://github.com/486desu-ye/deadcells-atlas/releases/tag/v1.2.0) · [下载离线网页源码](https://github.com/486desu-ye/deadcells-atlas/archive/refs/heads/main.zip)
+[**在线网页版（点开即用）**](https://486desu-ye.github.io/deadcells-atlas/) · [**下载桌面版 v1.3.0（Windows x64）**](https://github.com/486desu-ye/deadcells-atlas/releases/download/v1.3.0/DeadCellsAtlasDesktop-win-x64.zip) · [更新说明](https://github.com/486desu-ye/deadcells-atlas/releases/tag/v1.3.0) · [下载离线网页源码](https://github.com/486desu-ye/deadcells-atlas/archive/refs/heads/main.zip)
 
 ![死亡细胞 · 地图志网页版首页](docs/screenshots/atlas-home.png)
 
 > 网页版已上线，也可以下载源码离线使用：完整解压后双击 `index.html` 即可。Windows 桌面版还提供「只读存档实时面板」。
 
 ## 更新记录
+
+- v1.3.0 配装助手支持两把武器、两个技能、增伤条件和清图 / Boss / 求稳三种场景。可保存一套手动方案，桌面版可同步存档。建议采用图鉴规则，不计算实际 DPS。
 
 - v1.2.0 桌面小窗可跟随游戏、切走隐藏、锁定位置和调整透明度、字号与显示项。Ctrl + Alt + F8 切换显示，Ctrl + Alt + F9 切换鼠标穿透。双击托盘图标恢复交互。
 
@@ -56,7 +58,7 @@
 
 ### 桌面版（Windows 10/11 x64）
 
-1. [下载 `DeadCellsAtlasDesktop-win-x64.zip`](https://github.com/486desu-ye/deadcells-atlas/releases/download/v1.2.0/DeadCellsAtlasDesktop-win-x64.zip)。
+1. [下载 `DeadCellsAtlasDesktop-win-x64.zip`](https://github.com/486desu-ye/deadcells-atlas/releases/download/v1.3.0/DeadCellsAtlasDesktop-win-x64.zip)。
 2. **完整解压**后双击 `DeadCellsAtlasDesktop.exe`。
 3. 若未自动识别存档，点击面板底部「选择存档」，选择 `user_0.dat`。Steam 云存档通常在 `Steam\userdata\<数字 ID>\588650\remote\user_0.dat`。
 4. 需要系统已安装 Microsoft Edge WebView2 Runtime（Windows 11 通常自带）。

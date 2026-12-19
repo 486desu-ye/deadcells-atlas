@@ -130,6 +130,7 @@
     empty.innerHTML = `<b>${esc(title)}</b><p>${esc(message)}</p>` +
       (small ? `<p class="live-empty-small">${esc(small)}</p>` : '');
     setView('empty');
+    document.dispatchEvent(new CustomEvent('dc:loadout', {detail:null}));
   }
 
   function showContent() {
@@ -529,6 +530,16 @@
     displayed = state;
     const mainColor = statsMainColor(state);
     renderMap(state);
+    const items = (state.equipment || []).filter(item => item.category !== 'amulet');
+    const entries = items.map((item,i) => {
+      const affixes = (item.affixes || []).map(String);
+      const slot = (item.category === 'skill' ? 2 : 0) + (item.slot ?? i);
+      return {w:siteWeaponForItem(item), slot, affixes, colorless:affixes.some(a=>/colorless|legendary/i.test(a))};
+    });
+    document.dispatchEvent(new CustomEvent('dc:loadout', {detail:{
+      entries, color:STAT_LABEL[mainColor.color], missing:entries.filter(e=>!e.w).length,
+      stale:!!envelope?.meta?.error, biomeId:currentBiomeId
+    }}));
     renderStats(state, mainColor);
     renderLoadout(state, mainColor);
     renderRecs(state, mainColor);
@@ -766,6 +777,7 @@
       return;
     }
 
+    $('#kitLiveLabel').hidden = false;
     buildBcRow();
     bindUi();
     setStatus('', '正在读取存档…');

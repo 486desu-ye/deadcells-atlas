@@ -112,6 +112,7 @@
       <nav class="hudnav" aria-label="页面导航">
         <a href="#live" id="navLive" hidden>实时</a>
         <a href="#library">检索</a>
+        <a href="#buildAssistant">配装</a>
         <a href="#atlas">卷轴</a>
         <a href="#routes">路线</a>
         <a href="#mutations">变异</a>
@@ -241,6 +242,25 @@
     <div id="shelfResults"></div>
     <button id="shelfMore" hidden>显示更多结果</button>
     <p id="libraryNotice" hidden>浏览器存储不可用，收藏和记录可能只在本次打开时有效。</p>
+  </section>
+
+  <section class="section toolkit" id="buildAssistant" aria-labelledby="kitTitle">
+    <div class="sec-head">
+      <div><p class="sec-kicker">LOADOUT</p><h2 id="kitTitle">配装助手</h2></div>
+      <p class="sec-note">基于图鉴推荐与触发条件排序，最多列出 3 个候选。<br>增伤条件由你指定，未识别的词条不参与计算。</p>
+    </div>
+    <div class="kit-toolbar">
+      <label>主属性<select id="kitColor"><option value="">跟随首件装备</option><option>暴虐</option><option>战术</option><option>生存</option></select></label>
+      <label>场景<select id="kitScene"><option value="regular">日常清图</option><option value="boss">Boss 战</option><option value="tank">求稳生存</option></select></label>
+      <label id="kitLiveLabel" hidden><input id="kitLive" type="checkbox">同步本局装备与主属性</label>
+    </div>
+    <div id="kitGear"></div>
+    <div class="kit-toolbar">
+      <button id="kitDemo">试用流血组合</button><button id="kitSave">保存手动方案</button>
+      <button id="kitRestore">读取方案</button><button id="kitClear">重置</button>
+      <span id="kitStatus" role="status"></span>
+    </div>
+    <div id="kitReport" class="kit-report" aria-live="polite"></div>
   </section>
 
   <section class="section mods-sec" id="mods">
@@ -548,6 +568,7 @@
 <script src="pinyin.js"></script>
 <script src="library.js"></script>
 <script src="app.js"></script>
+<script src="build-assistant.js"></script>
 <script src="desktop-live.js"></script>
 </body>
 </html>

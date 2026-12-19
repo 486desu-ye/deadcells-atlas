@@ -16,14 +16,17 @@ const path = require('node:path');
       window.emit = data => bridge.dispatchEvent(new MessageEvent('message',{data}));
     });
     await page.goto(pathToFileURL(path.resolve(process.argv[2] || '.', 'index.html')).href);
-    await page.evaluate(() => window.emit({type:'save-state',meta:{savePath:'A'},state:{ok:true,hasRun:true,bossCells:4}}));
+    await page.evaluate(() => window.emit({type:'save-state',meta:{savePath:'A'},state:{ok:true,hasRun:true,bossCells:4,level:{id:"AncientTemple"},stats:{brutality:10},equipment:[{itemId:"Bleeder",category:"weapon",slot:0,affixes:["Equipped"]}]}}));
     assert.deepEqual(errors,[]);
     assert.equal(await page.isVisible('#liveContent'),true);
     assert.equal(await page.evaluate(()=>window.DCWeb.getBC()),4);
+    await page.check('#kitLive');
+    assert.match(await page.innerText('#kitReport'),/血之刃/);
     for (const savePath of ['A','B']) {
       await page.evaluate(savePath=>window.emit({type:'save-state',state:null,meta:{savePath,error:'busy'}}),savePath);
       assert.equal(await page.isVisible('#liveContent'),savePath==='A', 'fallback for '+savePath);
     }
+    assert.doesNotMatch(await page.innerText('#kitReport'),/血之刃/);
     await page.evaluate(()=>window.emit({type:'host-settings',miniMode:true}));
     assert.equal(await page.isVisible('#library'),false);
     assert.equal(await page.isVisible('#live'),true);
