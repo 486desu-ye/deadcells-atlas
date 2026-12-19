@@ -14,6 +14,16 @@ public sealed class AppSettings
     public int? WindowWidth { get; set; }
     public int? WindowHeight { get; set; }
     public bool WindowMaximized { get; set; }
+    public int MiniOpacity { get; set; } = 100;
+    public int MiniScale { get; set; } = 100;
+    public bool LockMini { get; set; }
+    public bool FollowGame { get; set; }
+    public bool HideAway { get; set; }
+    public bool ShowEquipment { get; set; } = true;
+    public bool ShowMutations { get; set; } = true;
+    public bool ShowStats { get; set; } = true;
+    public int OffsetX { get; set; } = 12;
+    public int OffsetY { get; set; } = 12;
     public int? MiniLeft { get; set; }
     public int? MiniTop { get; set; }
     public int? MiniWidth { get; set; }

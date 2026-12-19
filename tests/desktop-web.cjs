@@ -11,7 +11,7 @@ const path = require('node:path');
     page.on('pageerror', e => errors.push(e.message));
     await page.addInitScript(() => {
       const bridge = new EventTarget();
-      bridge.postMessage = () => {};
+      window.sent = []; bridge.postMessage = msg => window.sent.push(msg);
       window.chrome.webview = bridge;
       window.emit = data => bridge.dispatchEvent(new MessageEvent('message',{data}));
     });
@@ -27,6 +27,15 @@ const path = require('node:path');
     await page.evaluate(()=>window.emit({type:'host-settings',miniMode:true}));
     assert.equal(await page.isVisible('#library'),false);
     assert.equal(await page.isVisible('#live'),true);
+    await page.evaluate(()=>window.emit({type:'host-settings',miniMode:true,overlay:{
+      scale:120, opacity:70, stats:true, equipment:false, mutations:false, passKey:false, toggleKey:true
+    }}));
+    assert.equal(await page.isDisabled('[data-pref=pass]'), true);
+    assert.equal(await page.inputValue('[data-pref=opacity]'), '70');
+    assert.equal(await page.evaluate(()=>document.documentElement.classList.contains('omit-equipment')),true);
+    await page.click('#overlaySettings summary');
+    await page.check('[data-pref=follow]');
+    assert.deepEqual(await page.evaluate(()=>window.sent.at(-1)),{type:'overlay',key:'follow',value:true});
     assert.deepEqual(errors,[]);
     console.log('PASS desktop same-slot fallback, failed switch, BC, mini mode');
   } finally {await browser.close();}

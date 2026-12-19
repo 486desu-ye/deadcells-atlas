@@ -195,6 +195,22 @@
       </article>
     </div>
 
+    <details class="overlay-settings" id="overlaySettings">
+      <summary>小窗设置</summary>
+      <div class="overlay-options">
+        <label>不透明度 <input type="range" min="40" max="100" step="5" data-pref="opacity"><output></output></label>
+        <label>文字缩放 <input type="range" min="85" max="150" step="5" data-pref="scale"><output></output></label>
+        <label><input type="checkbox" data-pref="auto">游戏启动时切换小窗</label>
+        <label><input type="checkbox" data-pref="follow">跟随游戏窗口</label>
+        <label><input type="checkbox" data-pref="hideAway">切走游戏时隐藏</label>
+        <label><input type="checkbox" data-pref="locked">锁定位置与大小</label>
+        <label><input type="checkbox" data-pref="equipment">装备</label>
+        <label><input type="checkbox" data-pref="mutations">装备旁显示变异</label>
+        <label><input type="checkbox" data-pref="stats">三色属性</label>
+        <label><input type="checkbox" data-pref="pass">鼠标穿透</label>
+      </div>
+      <p id="overlayKeys"></p>
+    </details>
     <div class="live-foot">
       <p class="live-foot-note">数据来自游戏存档，只在游戏写入存档时刷新（进入区域、过门、返回主菜单等）。全程只读，不会修改存档。</p>
       <div class="live-actions">

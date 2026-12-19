@@ -8,7 +8,7 @@ using Microsoft.Web.WebView2.WinForms;
 
 namespace DeadCellsAtlasDesktop;
 
-public sealed class MainForm : Form
+public sealed partial class MainForm : Form
 {
     private static readonly IntPtr HwndTopMost = new(-1);
     private const uint SwpNoSize = 0x0001;
@@ -84,6 +84,7 @@ public sealed class MainForm : Form
 
     private async void OnFormLoad(object? sender, EventArgs e)
     {
+        StartOverlay();
         ApplyWindowTheme();
         var webRoot = ResolvePath(_options.WebRoot, Path.Combine(AppContext.BaseDirectory, "www"));
         if (!File.Exists(Path.Combine(webRoot, "index.html")))
@@ -220,6 +221,8 @@ public sealed class MainForm : Form
 
     private async void OnWebMessageReceived(object? sender, CoreWebView2WebMessageReceivedEventArgs e)
     {
+        if (!Uri.TryCreate(e.Source, UriKind.Absolute, out var origin)
+            || origin.Scheme != "https" || origin.Host != "deadcells.local") return;
         string? type = null;
         int? bcValue = null;
         try
@@ -230,6 +233,7 @@ public sealed class MainForm : Form
                 && typeProperty.ValueKind == JsonValueKind.String)
             {
                 type = typeProperty.GetString();
+                if (type == "overlay") { SetOverlayPreference(document.RootElement); return; }
                 if (document.RootElement.TryGetProperty("bc", out var bcProperty)
                     && bcProperty.ValueKind == JsonValueKind.Number
                     && bcProperty.TryGetInt32(out var parsedBc))
@@ -363,6 +367,12 @@ public sealed class MainForm : Form
             type = "host-settings",
             topMost = TopMost,
             miniMode = _miniMode,
+            overlay = new {
+                opacity = _settings.MiniOpacity, scale = _settings.MiniScale, locked = _settings.LockMini,
+                follow = _settings.FollowGame, hideAway = _settings.HideAway, auto = _settings.AutoMiniOnGame,
+                equipment = _settings.ShowEquipment, mutations = _settings.ShowMutations, stats = _settings.ShowStats,
+                pass = _passing, passKey = _passKey, toggleKey = _toggleKey
+            },
             bossCells = _settings.BossCells
         };
         core.PostWebMessageAsJson(JsonSerializer.Serialize(payload));
@@ -424,6 +434,7 @@ public sealed class MainForm : Form
     {
         SaveWindowPlacement();
         _closed = true;
+        StopOverlay();
         _timer.Stop();
         try
         {
@@ -446,6 +457,7 @@ public sealed class MainForm : Form
         TopMost = enabled || _settings.TopMost;
         ApplyCurrentModePlacement();
         ApplyWindowTheme();
+        ApplyOverlay();
         SettingsStore.Save(_settings);
         SendHostSettings();
     }
@@ -473,13 +485,13 @@ public sealed class MainForm : Form
         {
             WindowState = FormWindowState.Normal;
             MinimumSize = new Size(300, 240);
-            var workingArea = Screen.PrimaryScreen?.WorkingArea ?? new Rectangle(0, 0, 1760, 1210);
-            var miniWidth = _settings.MiniWidth is int w && w >= 300 && w <= 460 ? w : 340;
-            var miniHeight = _settings.MiniHeight is int h && h >= 240 && h <= 560 ? h : 410;
+            var workingArea = Screen.FromPoint(new Point(_settings.MiniLeft ?? 0, _settings.MiniTop ?? 0)).WorkingArea;
+            var miniWidth = _settings.MiniWidth is int w && w >= 300 && w <= 1200 ? w : 340;
+            var miniHeight = _settings.MiniHeight is int h && h >= 240 && h <= 1200 ? h : 410;
             StartPosition = FormStartPosition.Manual;
             Bounds = new Rectangle(
-                workingArea.Left + 12,
-                workingArea.Top + 12,
+                Math.Clamp(_settings.MiniLeft ?? workingArea.Left + 12, workingArea.Left, Math.Max(workingArea.Left, workingArea.Right - miniWidth)),
+                Math.Clamp(_settings.MiniTop ?? workingArea.Top + 12, workingArea.Top, Math.Max(workingArea.Top, workingArea.Bottom - miniHeight)),
                 miniWidth,
                 miniHeight);
             if (IsHandleCreated)

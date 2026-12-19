@@ -618,6 +618,25 @@
         miniBtn.textContent = message.miniMode ? '完整模式' : '小窗模式';
       }
     }
+    if (message.overlay) {
+      const prefs = message.overlay;
+      const mini = message.miniMode;
+      for (const input of $$('[data-pref]')) {
+        const key = input.dataset.pref;
+        if (input.type === 'range') {
+          input.value = prefs[key];
+          input.nextElementSibling.textContent = input.value + '%';
+        } else input.checked = !!prefs[key];
+        if (key === 'pass') input.disabled = !mini || !prefs.passKey;
+      }
+      const root = document.documentElement;
+      root.style.setProperty('--mini-scale', String(Math.max(85, Math.min(150, prefs.scale || 100)) / 100));
+      for (const key of ['equipment','mutations','stats']) root.classList.toggle('omit-' + key, prefs[key] === false);
+      $('#overlayKeys').textContent = mini
+        ? (prefs.toggleKey ? 'Ctrl + Alt + F8 显隐' : 'F8 组合键不可用') + ' · ' +
+          (prefs.passKey ? 'Ctrl + Alt + F9 穿透' : 'F9 组合键不可用，已禁用穿透') + '。双击托盘图标恢复交互。'
+        : '快捷键与穿透仅在小窗中启用。跟随游戏时，可拖动标题栏调整相对位置。';
+    }
     if (!appliedHostBc && typeof message.bossCells === 'number' && message.bossCells >= 0 && message.bossCells <= 5) {
       appliedHostBc = true;
       if (window.DCWeb && typeof window.DCWeb.setBC === 'function' && getBc() !== message.bossCells) {
@@ -672,6 +691,13 @@
   }
 
   function bindUi() {
+    $('#overlaySettings').addEventListener('input', e => {
+      if (e.target.type === 'range') e.target.nextElementSibling.textContent = e.target.value + '%';
+    });
+    $('#overlaySettings').addEventListener('change', e => {
+      const input = e.target;
+      if (input.dataset.pref) send('overlay', {key: input.dataset.pref, value: input.type === 'range' ? Number(input.value) : input.checked});
+    });
     const miniMode = $('#liveMiniMode');
     if (miniMode) miniMode.addEventListener('click', () => send('toggle-mini'));
     const topMost = $('#liveTopMost');

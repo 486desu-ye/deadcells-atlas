@@ -671,3 +671,15 @@ html.mini-mode #liveAutoSave { display: none; }
 ::-webkit-scrollbar-corner {
   background: transparent;
 }
+
+.overlay-settings { margin:10px 0; color:var(--bone-2); font-size:13px; }
+.overlay-settings summary { cursor:pointer; color:var(--amber); padding:5px 0; }
+.overlay-options {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr)); gap:10px; margin:12px 0;}
+.overlay-options label { display:flex;align-items:center;gap:8px; }
+.overlay-options input {accent-color:var(--amber);min-width:0}
+.overlay-settings p {line-height:1.6}
+html.mini-mode .live-grid {zoom:var(--mini-scale,1)}
+html.mini-mode.omit-equipment .live-loadout-card, html.mini-mode.omit-mutations .live-item-muts,
+html.mini-mode.omit-stats #liveLoadoutTags {display:none!important}
+html.mini-mode.omit-equipment:not(.omit-stats) .live-stats-card {display:block!important}
+html.mini-mode .overlay-settings {font-size:11px;margin:4px 0}
